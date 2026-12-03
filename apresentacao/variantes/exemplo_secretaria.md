@@ -8,7 +8,6 @@ secretaria: "Secretaria Municipal de Saúde"   # variante de exemplo: aparece na
 evento: Apresentação às secretarias municipais
 data: outubro de 2026
 rodape: Diagnóstico da Primeira Infância Carioca · Instituto Pereira Passos
-url_site: https://ipp-dados.github.io/analise_primeira_infancia/
 contato: pesquisaeavaliacao.ipp@prefeitura.rio
 blocos: [cooperacao, governanca]   # sem o roteiro de demonstração ao vivo
 ---
@@ -629,13 +628,6 @@ Slide novo (slide_revision). Dois eixos distintos, uma mesma sugestão: pesquisa
 <div class="lado">
 <div>
 
-{{qr:url_site}}
-
-<div class="url">{{url_site}}</div>
-
-</div>
-<div>
-
 Funciona no celular e no computador, sem instalar nada.
 
 Cada gráfico tem **tabela** e **CSV** para baixar.
@@ -655,7 +647,6 @@ DEMONSTRAÇÃO AO VIVO (3-4 min; se a rede falhar, seguir com este slide):
 2. Aba Prioridade: mortalidade infantil por bairro -- passar o mouse num bairro (tooltip), alternar Taxa / Óbitos.
 3. Um gráfico: "Ver dados em tabela" e baixar o CSV.
 4. Aba Inclusão: indicadores "em desenvolvimento" -- gancho para a chamada.
-5. Celular: abrir pelo QR code.
 -->
 <!-- /se -->
 
@@ -670,6 +661,6 @@ DEMONSTRAÇÃO AO VIVO (3-4 min; se a rede falhar, seguir com este slide):
 
 ## Perguntas e sugestões
 
-**{{contato}}** · {{url_site}}
+**{{contato}}**
 
 <img class="logo" src="img/ipp-logo.png" alt="Prefeitura do Rio · Instituto Pereira Passos">

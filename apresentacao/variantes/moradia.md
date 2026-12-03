@@ -10,7 +10,6 @@ secretaria: ""
 evento: Diagnóstico da Primeira Infância Carioca
 data: outubro de 2026
 rodape: Diagnóstico da Primeira Infância Carioca · Eixo Moradia · Instituto Pereira Passos
-url_site: https://ipp-dados.github.io/analise_primeira_infancia/
 contato: pesquisaeavaliacao.ipp@prefeitura.rio
 blocos: []
 ---
@@ -559,6 +558,6 @@ do site e sem menção ao total geral do programa (essa planilha não existirá)
 
 ## Perguntas e sugestões
 
-**{{contato}}** · {{url_site}}
+**{{contato}}**
 
 <img class="logo" src="img/ipp-logo.png" alt="Prefeitura do Rio · Instituto Pereira Passos">

@@ -8,7 +8,6 @@ secretaria: ""               # ex. "Secretaria Municipal de Saúde" -- aparece n
 evento: Apresentação às secretarias municipais
 data: outubro de 2026
 rodape: Diagnóstico da Primeira Infância Carioca · Instituto Pereira Passos
-url_site: https://ipp-dados.github.io/analise_primeira_infancia/
 contato: pesquisaeavaliacao.ipp@prefeitura.rio
 blocos: [cooperacao, governanca, demo]
 ---
@@ -669,6 +668,6 @@ DEMONSTRAÇÃO AO VIVO (3-4 min; slide genérico, sem link nem QR code -- pedido
 
 ## Perguntas e sugestões
 
-**{{contato}}** · {{url_site}}
+**{{contato}}**
 
 <img class="logo" src="img/ipp-logo.png" alt="Prefeitura do Rio · Instituto Pereira Passos">
