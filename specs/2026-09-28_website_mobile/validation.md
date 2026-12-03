@@ -74,9 +74,10 @@ rolagem horizontal a 360 px.
       o PDF ainda não tinha sido republicado (18 páginas)
 
 ## 7. Aparelho real (usuário)
-- [ ] V7.1 iPhone (Safari) e Android (Chrome): abrir o link publicado, trocar de aba pela barra, abrir "Nesta
+- [x] V7.1 iPhone (Safari) e Android (Chrome): abrir o link publicado, trocar de aba pela barra, abrir "Nesta
       seção", usar um select de opções, alternar Taxa|Óbitos, tocar num mapa, baixar um CSV, girar a tela
-- [ ] V7.2 Rolagem fluida (sem travadas perceptíveis) na aba Prioridade, a mais longa
+- [x] V7.2 Rolagem fluida (sem travadas perceptíveis) na aba Prioridade, a mais longa
+- V7.1 e V7.2 conferidos pelo usuário em aparelho real (registrado em 2026-12-03).
 
 ## Fora da meta (registrado no ROADMAP)
 - Tablet (768/1024 px): alvos < 44 px (a meta era só do celular) e texto de gráfico de viewBox fixo entre 9,5 e

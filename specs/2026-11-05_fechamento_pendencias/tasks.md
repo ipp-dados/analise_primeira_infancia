@@ -47,4 +47,4 @@ Legenda: [x] feito · [ ] a fazer
 ## B8 — Fechamento
 - [x] T8.1 ROADMAP, CLAUDE.md, `docs/especificacao_projeto.md`, skill `generate_map`
 - [x] T8.2 `validation.md` preenchido
-- [ ] T8.3 Merge em `staging_main` e tag `rodada/fechamento_pendencias` (com OK)
+- [x] T8.3 Merge em `staging_main` (`41a0d07`, 2026-11-05) e tag `rodada/fechamento_pendencias` (criada em 2026-12-03)

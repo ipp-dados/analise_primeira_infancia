@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado em 2026-11-05 (pendências fechadas em `specs/2026-11-05_fechamento_pendencias`; próxima: versão final do site). Arquivo único do projeto: substitui
+Estado em 2026-12-03 (versão final do site concluída em `specs/2026-11-05_versao_final_site`; próxima: itens 1 e 3 de `docs/dados_faltantes.csv`). Arquivo único do projeto: substitui
 `specs/roadmap.md` e `website/ROADMAP.md` (fundidos aqui em 2026-09-25). As decisões e o *porquê* de cada item ficam
 na pasta da rodada em `specs/` (`specs/<AAAA-MM-DD>_<nome>/`); aqui fica só o que falta fazer, onde procurar e o
 histórico resumido.
@@ -14,23 +14,15 @@ Organização em duas partes:
 
 # A fazer
 
-## 1. Rodada atual — Versão final do site (`specs/2026-11-05_versao_final_site`, branch `spec/versao_final_site`)
+## 1. Rodada atual
 
-Aberta em 2026-11-05 (pedido em `specs/2026-11-05_versao_final_site/initial_prompt.md`). **Dados e pipeline congelados** nesta rodada: só
-textos, documentação e configuração. Feito (blocos 1-7): textos do site e do PDF conferidos contra os dados, sem lorem
-(curadoria de 05/11 incorporada); banner com foto (crédito Unsplash) e rodapé com links conferidos; mapa de referência
-da cidade (vizinhos, RA/AP) na Introdução; PDF com um `.tex` editável por capítulo, capa e folha de rosto novas;
-curadoria só do site, em JSON (fim do DOCX, tag `rodada/curadoria_docx`); `publica_release.py` e Actions (deploy na
-`main`, conferência na `staging_main`); site sem a faixa EM DESENVOLVIMENTO, publicado por ora pela `staging_main`.
+Nenhuma aberta. A última, **Versão final do site** (`specs/2026-11-05_versao_final_site`), terminou em 2026-11-06
+(site publicado pela `main`, PDF na Release `v0.35.0`); ajustes do PDF em 2026-11-10 (capa definitiva e contracapa,
+"0 a 6 anos (até 72 meses)"). A próxima é o item 1 de §3.
 
-Em andamento — bloco 8: revisão de pipelines e documentação, títulos "até 72 meses" (feito em 2026-11-06), teste
-completo desktop 1366 px e celular 390 px. Falta com OK — bloco 9: merge em `staging_main` e `main`, Release do PDF,
-constituição §7, Pages pela `main` (ajustes manuais nas configurações do GitHub).
-
-Fica para depois da rodada (exige rodar o pipeline):
-- títulos das figuras PNG ainda com "0 a 5 anos" (D10 de `specs/2026-10-06_cadunico_inclusao_moradia`);
-- deep link de Alimentação/SISVAN termina sob a barra fixa (achado de `specs/2026-09-30_desempenho_site`) — conferir
-  no teste do bloco 8.
+Ficou da rodada (exige rodar o pipeline): títulos das figuras PNG ainda com "0 a 5 anos" (D10 de
+`specs/2026-10-06_cadunico_inclusao_moradia`). O deep link de Alimentação/SISVAN sob a barra fixa foi conferido no
+teste do bloco 8 (V10): fica abaixo da barra, resolvido.
 
 ## 2. Aguardando equipe/usuário
 
@@ -48,8 +40,9 @@ Não dependem de código; entram no projeto quando chegarem.
   `relatorio/textos_curados.json` (eixos em `relatorio/textos_eixos.md`, importados por
   `relatorio/curadoria/importa_textos_eixos.py`), texto do PDF editado à mão em `relatorio/latex/capitulos/*.tex`;
   controle em `relatorio/controle_revisao.json`. Sem lorem desde 2026-11-05. Alertas antigos ainda abertos:
-  - alertas para a equipe decidir (não corrigidos no texto): mapa de taxa de mortalidade infantil cita os números da
-    taxa pós-neonatal; frase das Considerações finais possivelmente sem "não" ("deve atuar de forma isolada"); texto
+  - alertas para a equipe decidir (não corrigidos no texto) — o do mapa de taxa de mortalidade infantil e o da frase
+    das Considerações finais ("não deve atuar de forma isolada") foram corrigidos em 2026-11-06
+    (`specs/2026-11-05_versao_final_site` T8.2); seguem abertos: texto
     da cobertura vacinal anual pronto, mas a figura está fora do relatório (E1); subgrupos < 5 anos cita 198 óbitos
     por atenção ao recém-nascido em 2006 (a tabela tem 204) (o alerta da linha "Total" da SIDRA 10056 foi resolvido
     pela faixa 0 a 5, `specs/2026-09-29_pendencias`);
@@ -59,7 +52,8 @@ Não dependem de código; entram no projeto quando chegarem.
   - nota editorial no subgrupo 28-364 dias: "opção de texto que junte tudo por conta da repetição".
 - **Apresentação**: os 6 trechos propostos pelo IPP marcados `<!-- revisar -->` em `apresentacao/apresentacao.md`
   (lista em `specs/2026-09-28_apresentacao/validation.md`).
-- **Teste do site num iPhone e num Android** (usuário; roteiro em `specs/2026-09-28_website_mobile/validation.md` V7).
+- **Lista de dados faltantes** (contínuo; era a T2.3 de `specs/2026-11-05_versao_final_site`): manter
+  `docs/dados_faltantes.csv` e o documento para gestores em dia quando um item mudar (pedido feito, dado recebido).
 
 ## 3. Próximas features
 
@@ -194,6 +188,17 @@ Retorno da reunião do eixo Alimentação com a SMS (2026-11-05; itens 5 e 6 de 
   taxa de violência de todas as naturezas, efeito visual do eixo transversal.
 
 ### PDF (`relatorio/latex/`)
+Rodada do relatório dada como concluída pelo usuário (2026-12-03). Pendências e defeitos conhecidos:
+- **Release desatualizada**: a `v0.35.0` (2026-11-06) é anterior à capa definitiva e à contracapa (`bba14dc`) e à
+  faixa "0 a 6 anos (até 72 meses)" (`a90f362`), ambas de 2026-11-10. Gerar Release nova
+  (`publica_release.py vX.Y.Z --gerar`, depois `--confirmar`).
+- **Marca d'água** ainda ligada (`pdf_em_desenvolvimento: true`; V4 de `specs/2026-11-05_versao_final_site`, parcial por
+  D13) — ver o item "Tirar a marca d'água do PDF" em Site.
+- **Expediente**: nomes completos da equipe técnica a conferir (só um informado completo;
+  `relatorio/latex/pretextual/expediente.tex`).
+- **Siglas**: nome por extenso do CTPE a confirmar (`relatorio/latex/pretextual/siglas.tex`).
+- **Títulos do apêndice**: os 4 títulos "até 72 meses" do crosswalk (2026-11-06, T8.2) só entram nas tabelas do apêndice
+  no próximo build do PDF — conferir no build da Release nova.
 - Legendas a partir do inventário/manifesto e remissões "ver Tabela X.n" (T3.3 de `specs/2026-09-25_relatorio_latex`).
 
 ### Site (`website/`)
@@ -212,6 +217,8 @@ Retorno da reunião do eixo Alimentação com a SMS (2026-11-05; itens 5 e 6 de 
   o SVG oficial à Ascom do IPP (hoje PNG em `srcset`, `specs/2026-09-24_website_refactor` D6).
 - **Fontes quase repetidas** na caixa "Fontes desta seção": unificar as constantes `FONTE_*` do gerador.
 - Medir formalmente o contraste do rodapé (WCAG AA; T5.6 — só houve inspeção visual).
+- **Crédito da foto do banner pouco legível** sobre a imagem no desktop (achado do teste T8.3 de
+  `specs/2026-11-05_versao_final_site`).
 - Altura da caixa de texto fora do padrão mapa (240 px com rolagem): revisitar quando os textos reais entrarem.
 - **Dados por aba com carregamento tardio** e **outliers de mapa como troca de cor**: medidos e deixados de fora
   (`website_refactor` §4.9); voltam se o orçamento de tamanho estourar.
@@ -243,6 +250,9 @@ Resumo; detalhes na pasta da rodada.
 
 | Quando | O quê | Onde |
 | :-- | :--- | :--- |
+| 2026-12-03 | Papelada: teste do site em iPhone e Android feito pelo usuário (V7 de `website_mobile`); dados do deck de Alimentação confirmados (T8); tag `rodada/fechamento_pendencias`; rodada do relatório LaTeX encerrada; link do site no README para o SIURB | este arquivo e as pastas citadas |
+| 2026-11-10 | PDF: capa definitiva (opção D, azul, foto do globo), contracapa sem link do site, "0 a 6 anos (até 72 meses)" no texto | `bba14dc`, `a90f362` |
+| 2026-11-06 | Versão final do site: textos sem lorem, banner e rodapé, mapa de referência, PDF com `.tex` por capítulo, curadoria em JSON, Actions; site sem a faixa e publicado pela `main`; Release `v0.35.0` | `specs/2026-11-05_versao_final_site` |
 | 2026-11-05 | Fechamento de pendências: SISVAN recalculado das contagens, mapas de número em Moradia, tabelas do CadÚnico no PDF, IPS → ISP, mapas sem azul, 11 textos de Inclusão e Moradia, decks congelados | `specs/2026-11-05_fechamento_pendencias` |
 | 2026-10-26 | Histórico do git reescrito (`git filter-repo`): sem o dado do CadÚnico abaixo de 20, `revisao_casa_civil/`, saídas e binários gerados (~740 MB → ~12 MB); hashes citados atualizados; PDF, decks e DOCX na Release do GitHub; link do PDF no site para a última Release | `specs/2026-10-26_limpeza_historico` |
 | 2026-10-26 | Limpeza do repositório: 17 branches arquivadas em tags `rodada/*` e apagadas (inclusive `deck_familia_moradia` e a da Waleska, não mescláveis); 131 saídas e `revisao_casa_civil/` fora do git; Excel de `mapas/tabelas_bairros/` em `tabelas_finais/`; `git gc`; reescrita do histórico planejada | `specs/2026-10-26_limpeza_historico` |

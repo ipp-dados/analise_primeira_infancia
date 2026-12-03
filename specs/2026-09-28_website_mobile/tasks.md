@@ -41,9 +41,9 @@ commitados em 3 partes (site, marca d'água do PDF, documentação); validação
 
 ## Bloco 7 — Validação e documentação
 - [x] **T7.1** `validation.md` completo (3 motores × 4 tamanhos + desktop pixel a pixel).
-- [ ] **T7.2** Aparelho real (usuário): iPhone e Android, roteiro em V7.
+- [x] **T7.2** Aparelho real (usuário): iPhone e Android, roteiro em V7 — testado pelo usuário (registrado em 2026-12-03).
 - [x] **T7.3** `website/README.md`, skill `build_website`, `ROADMAP.md`, `relatorio/specs.md` (v10).
-- [ ] **T7.4** Merge em `staging_main`; deploy só com OK do usuário.
+- [x] **T7.4** Merge em `staging_main`; deploy só com OK do usuário (tag `rodada/website-mobile`).
 
 ## Pedidos do usuário durante a rodada
 - [x] **TU.1** Banner do celular: GitHub e PDF na mesma linha, com rótulo curto (`.rotulo-curto`).
