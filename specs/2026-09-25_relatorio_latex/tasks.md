@@ -102,3 +102,8 @@ T3.6 (`gera_latex.py --publicar` existe e publicou), T4.1 e T4.2 (`relatorio/lat
 (`validation.md` V1-V20) e a "Próxima rodada: E12" (aplicada em `specs/2026-09-29_pendencias`, D14/D15). **Não feitas**,
 levadas ao backlog do PDF no `ROADMAP.md`: T3.3 (legendas pelo manifesto e remissões "ver Tabela X.n") e T4.3
 (`tabela_no_texto:`). T5.3 perdeu o objeto (`regen_missing_pngs.py` foi aposentado).
+
+## Fechamento (2026-12-03)
+Rodada dada como concluída pelo usuário. T4.3 foi feita depois, em `specs/2026-09-29_alinhamento_pdf_site` D3
+(`tabela_no_texto:` em `gera_latex.py`). Única pendência real, T3.3, segue no backlog do PDF no `ROADMAP.md`,
+junto com os pontos abertos do PDF achados no fechamento.

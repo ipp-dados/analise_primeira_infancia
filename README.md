@@ -18,7 +18,7 @@ de Saúde, organizados em um panorama (população e nascimentos) e nos 7 eixos 
 
 | | |
 |---|---|
-| **Site (relatório interativo)** | [ipp-dados.github.io/analise_primeira_infancia](https://ipp-dados.github.io/analise_primeira_infancia/) |
+| **Site (relatório interativo)** | [Primeira Infância Carioca no SIURB](https://siurb.rio/portal/home/item.html?id=494f976799c44a2693d54ba3a3fa69c5) |
 | **Relatório em PDF** | [`analise_primeira_infancia.pdf`](https://github.com/ipp-dados/analise_primeira_infancia/releases/latest/download/analise_primeira_infancia.pdf) (anexo da [última Release](https://github.com/ipp-dados/analise_primeira_infancia/releases/latest)) |
 | **Apresentações** | PPTX e PDF do deck principal e das variantes na [última Release](https://github.com/ipp-dados/analise_primeira_infancia/releases/latest) — como gerar: [`apresentacao/README.md`](apresentacao/README.md) |
 | **Notebook fonte** | [`analise.py`](analise.py) (Jupytext, abre como notebook) |

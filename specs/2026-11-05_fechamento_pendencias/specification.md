@@ -1,6 +1,7 @@
 # SPECIFICATION — Fechamento de pendências antes da versão final do site (rodada de 2026-11-05)
 
-Status: **em planejamento (2026-11-05)**, branch `spec/fechamento_pendencias`. O *como* está em `plan.md`, as tarefas
+Status: **implementada e mesclada em `staging_main` em 2026-11-05** (`41a0d07`; tag `rodada/fechamento_pendencias`,
+criada em 2026-12-03). Branch `spec/fechamento_pendencias`. O *como* está em `plan.md`, as tarefas
 em `tasks.md`, os critérios de aceite em `validation.md`. Só se implementa depois do OK do usuário.
 
 ## 1. Contexto

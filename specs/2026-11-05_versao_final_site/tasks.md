@@ -21,7 +21,8 @@ Legenda: [x] feito · [ ] a fazer. Pedido original: `initial_prompt.md` (nesta p
       entrega"): situação das entregas, tabela dos 12 itens com situação e prioridade editáveis, plano em 3 fases e
       2 portas (sem datas: a definir pelos gestores), pedidos e decisões
 - [x] T2.2b Itens 13 a 15 (reunião do eixo Alimentação com a SMS, 2026-11-05) na lista, no documento e no ROADMAP
-- [ ] T2.3 Manter a lista e o documento em dia quando um item mudar (pedido feito, dado recebido)
+- [x] T2.3 Manter a lista e o documento em dia quando um item mudar (pedido feito, dado recebido) — tarefa contínua,
+      passada ao `ROADMAP.md` (§2, Aguardando equipe/usuário) no fechamento da rodada (2026-12-03)
 
 ## Bloco 3 — Banner e rodapé
 - [x] T3.1 Foto do Unsplash (Compagnons, @sigmund, Licença da Unsplash) recortada e comprimida por `website/build/gera_banner.py` (960 px 20 KB, 1600 px 45 KB); crédito com links no banner
