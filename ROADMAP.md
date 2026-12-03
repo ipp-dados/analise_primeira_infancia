@@ -250,7 +250,7 @@ Resumo; detalhes na pasta da rodada.
 
 | Quando | O quê | Onde |
 | :-- | :--- | :--- |
-| 2026-12-03 | Papelada: teste do site em iPhone e Android feito pelo usuário (V7 de `website_mobile`); dados do deck de Alimentação confirmados (T8); tag `rodada/fechamento_pendencias`; rodada do relatório LaTeX encerrada; link do site no README para o SIURB | este arquivo e as pastas citadas |
+| 2026-12-03 | Papelada: teste do site em iPhone e Android feito pelo usuário (V7 de `website_mobile`); dados do deck de Alimentação confirmados (T8); tag `rodada/fechamento_pendencias`; rodada do relatório LaTeX encerrada; link do site no README para o SIURB; decks sem o link do site (`url_site` e QR); branches `demo` (arquivada na tag `rodada/demo_branch`), `ajustes_relatorio`, `capa_relatorio` e `ajustes_documentacao` apagadas — ficam só `main` e `staging_main` | este arquivo e as pastas citadas |
 | 2026-11-10 | PDF: capa definitiva (opção D, azul, foto do globo), contracapa sem link do site, "0 a 6 anos (até 72 meses)" no texto | `bba14dc`, `a90f362` |
 | 2026-11-06 | Versão final do site: textos sem lorem, banner e rodapé, mapa de referência, PDF com `.tex` por capítulo, curadoria em JSON, Actions; site sem a faixa e publicado pela `main`; Release `v0.35.0` | `specs/2026-11-05_versao_final_site` |
 | 2026-11-05 | Fechamento de pendências: SISVAN recalculado das contagens, mapas de número em Moradia, tabelas do CadÚnico no PDF, IPS → ISP, mapas sem azul, 11 textos de Inclusão e Moradia, decks congelados | `specs/2026-11-05_fechamento_pendencias` |
