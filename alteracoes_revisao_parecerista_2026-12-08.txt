@@ -1,0 +1,94 @@
+ALTERAÇÕES NO RELATÓRIO (PDF) — REVISÃO DA PARECERISTA (SMAS), 2026-12-08
+==========================================================================
+
+Rodada: specs/2026-12-08_revisao_parecerista (tabela completa em specification.md)
+Escopo: só o PDF (relatorio/latex/). Site e figuras: rodada B (2026-12-09).
+Situação: PDF ainda não compilado com estas mudanças (fazer na rodada B, depois do pipeline).
+Página = página do PDF anotado.
+
+
+1. COMENTÁRIOS DA PARECERISTA
+-----------------------------
+
+C1 (p. 13) Siglas — "AP – Área de Planejamento (IPP)"
+   Comentário: retirar IPP.
+   Feito: "AP – Área de Planejamento" (pretextual/siglas.tex).
+   Réplicas: nenhuma (o outro "(IPP)" é o nome do instituto na contracapa).
+
+C2 (p. 13) Siglas — "CTPE – Base municipal de onde foi extraído o CadÚnico"
+   Comentário: a base consultada é da SMAS no data lake, recorte do CadÚnico para o
+   município; retirar CTPE.
+   Feito: sigla CTPE retirada; sigla SMAS (Secretaria Municipal de Assistência Social do
+   Rio de Janeiro) acrescentada.
+   Réplica: referência do CadÚnico (fontes.bib) passa a citar "Base municipal da Secretaria
+   Municipal de Assistência Social (SMAS) no data lake da Prefeitura".
+   Regra adotada: CTPE é o banco local do projeto; o texto publicado cita sempre a fonte real.
+   Fica para B: fonte "CadÚnico (extração CTPE)" nas figuras e no site.
+
+C3 (p. 13) Siglas — "EPI – Programa de imunizações"
+   Comentário: EPI Rio é o Observatório Epidemiológico da cidade do Rio de Janeiro, da SMS.
+   Feito: "EPI Rio – Observatório Epidemiológico da Cidade do Rio de Janeiro (SMS-Rio)".
+   Réplicas: nenhuma (a referência já estava correta).
+
+C4 (p. 18) Introdução — "Secretaria de Vigilância Sanitária"
+   Comentário: mudar para Superintendência de Vigilância em Saúde.
+   Feito: "em especial a Secretaria Municipal de Saúde e sua Superintendência de Vigilância
+   em Saúde" (capitulos/00_introducao.tex).
+
+C5 (p. 22) Introdução — "permitem estimar a evolução"
+   Comentário: projetar.
+   Feito: "permitem projetar a evolução".
+   Fica para B: a mesma frase no texto do site.
+
+C6 (p. 37) Título da seção 2.7 — "Mortalidade infantil por causas evitáveis (0 a 6, 7 a 27,
+   28 a 364 dias)"
+   Comentário: mudar para mortalidade na primeira infância e tirar o período do fim, pois a
+   análise vai até 5 anos.
+   Feito: "Mortalidade na primeira infância por causas evitáveis".
+   Réplicas: seção 2.8 → "Mortalidade na primeira infância por causas evitáveis, por tipo de
+   causa (grupo/subgrupo CID-10)"; os dois títulos também em specs/estrutura_eixos.md (apêndice
+   do PDF e, no próximo rebuild, o site).
+
+C7 (p. 56) "forte presença do CadÚnico entre as crianças da primeira infância"
+   Comentário: forte presença de crianças na primeira infância no CadÚnico.
+   Feito: "Esse resultado mostra a forte presença de crianças na primeira infância no
+   CadÚnico, no município."
+
+C8 (p. 56) "Cadúnico"
+   Comentário: seguir a padronização CadÚnico.
+   Feito: "CadÚnico".
+   Réplicas: 13 legendas de figura "CADÚNICO:" → "CadÚnico:" (capítulos 2, 3, 4 e 8 do PDF;
+   aparecem também na Lista de gráficos).
+
+
+2. SEÇÃO 1.4 "NOTAS SOBRE O PROJETO E METODOLOGIA" AMPLIADA (~2 páginas)
+-----------------------------------------------------------------------
+
+Novos parágrafos (capitulos/00_introducao.tex):
+- Fontes e recortes: filtro de município de residência no Tabnet; CadÚnico da SMAS;
+  CadÚnico e SISVAN descrevem quem foi cadastrado ou atendido, não toda a população.
+- Unidades territoriais: junção pelo código do bairro; agregação em RA, RP e AP; CAP com
+  limites próprios; no CadÚnico, bairro pelo CEP da família.
+- Taxas e denominadores: mortalidade por mil nascidos vivos; violência familiar por mil
+  crianças; Ripsa no município e Censo 2022 nos bairros; soma de numeradores e denominadores.
+- Causas evitáveis: classificação do Tabnet/TabWin da SMS-Rio, faixas de idade analisadas.
+- Valores atípicos: nada é retirado dos dados; escala de cor dos mapas limitada ao
+  percentil 95; Alto da Boa Vista como atípico na inadequação habitacional; opção de ocultar
+  atípicos pelo critério de Tukey no site.
+- Proteção de dados: limite de 20; bairros pequenos agregados ("Demais bairros da RA"), depois
+  AP e município.
+- Leitura dos gráficos: base zero (exceto baixo peso ao nascer); classes para contagens,
+  escala contínua para taxas.
+
+Coerência: "Como ler este relatório" deixou de dizer que as células pequenas "aparecem
+vazias" e remete à seção 1.4.
+
+A conferir: o nome exato da classificação de evitabilidade usada pelo Tabnet/TabWin.
+
+
+3. PRÓXIMOS PASSOS
+------------------
+
+B (2026-12-09): capítulo de conclusão, pipeline completo, compilação e conferência do PDF
+   e do site; fonte CTPE → SMAS nas figuras e no site; "projetar" no site; títulos novos no site.
+C (depois de B): metodologia do capítulo de conclusão na seção 1.4.

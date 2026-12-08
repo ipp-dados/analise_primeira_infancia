@@ -9,7 +9,7 @@
       linha da tabela (busca de texto: sem "CTPE", "Cadúnico", "CADÚNICO:", "Vigilância Sanitária", "Mortalidade
       infantil por causas evitáveis")
 - [x] T5a `validation.md`; commit e push da branch
-- [ ] T5b Merge em `staging_main` com o OK do usuário; tag `rodada/revisao_parecerista`
+- [x] T5b Merge em `staging_main` (OK do usuário, 2026-12-08, antes da compilação; T4 segue na rodada B)
 - [x] T6 Passar para a rodada B o que fica fora do PDF (fonte "extração CTPE" das figuras/site, frase "estimar" do
       site, título no site se D1 (ii))
 - [x] T7 Seção 1.4 ampliada (spec §5) e "Como ler" coerente com a regra de agregação
