@@ -16,9 +16,19 @@ Organização em duas partes:
 
 ## 1. Rodada atual
 
-Nenhuma aberta. A última, **Versão final do site** (`specs/2026-11-05_versao_final_site`), terminou em 2026-11-06
+**Fechamento do relatório** (ordem definida pelo usuário em 2026-12-08; o item 1 de §3 vem depois):
+- **A — Revisão da parecerista no PDF** (2026-12-08, `specs/2026-12-08_revisao_parecerista`): 8 comentários do PDF
+  anotado, só no PDF; tabela de mudanças e réplicas na spec. Feita na branch `spec/revisao_parecerista`; falta
+  compilar o PDF (V3) e mesclar — na rodada B. Passa para B: fonte "extração CTPE" → SMAS nas figuras e no site, frase
+  "estimar" → "projetar" no texto do site.
+- **B — Capítulo de conclusão** (2026-12-09): capítulo final novo no relatório, pipeline completo e conferência final
+  do relatório e do site; junto, os títulos PNG "0 a 5 anos" (abaixo) e o que a rodada A deixou para o site/pipeline.
+- **C — Ampliar a seção 1.4 "Notas sobre o projeto e metodologia"**: as notas metodológicas dos tratamentos foram
+  feitas junto com A (2026-12-08, spec §5); falta, depois de B, a metodologia do capítulo de conclusão.
+
+A última rodada concluída, **Versão final do site** (`specs/2026-11-05_versao_final_site`), terminou em 2026-11-06
 (site publicado pela `main`, PDF na Release `v0.35.0`); ajustes do PDF em 2026-11-10 (capa definitiva e contracapa,
-"0 a 6 anos (até 72 meses)"). A próxima é o item 1 de §3.
+"0 a 6 anos (até 72 meses)").
 
 Ficou da rodada (exige rodar o pipeline): títulos das figuras PNG ainda com "0 a 5 anos" (D10 de
 `specs/2026-10-06_cadunico_inclusao_moradia`). O deep link de Alimentação/SISVAN sob a barra fixa foi conferido no

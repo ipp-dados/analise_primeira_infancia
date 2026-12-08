@@ -162,7 +162,7 @@
 - tabela: `tabela_mapa_obitos_raca_total_2025.csv`
 
 - nota: mapa_obitos_raca_total_bairro_2025.png fora do relatório (specs/exclusoes.md, E9, 2026-09-25): mapa de contagem ao lado do de taxa; no site vira alternância Taxa/Óbitos
-### Mortalidade infantil por causas evitáveis (0 a 6, 7 a 27, 28 a 364 dias)
+### Mortalidade na primeira infância por causas evitáveis
 - fonte: DataSUS (SIM, classificação de evitabilidade)
 - visualização: `obitos_evitaveis_total_cap_ano.png`
 - visualização: `obitos_evitaveis_cap_menores_1_ano_ano.png`
@@ -183,7 +183,7 @@
 - tabela: `taxa_mortalidade_evitaveis_menores_5_municipio_ano.csv`
 - nota: as 4 figuras "menores de 5 anos" (série e percentual por CAP, mapas de óbitos e de percentual de 2025) ganham a nota "agrega os recortes de menores de 1 ano e de 1 a 4 anos" na legenda (observação da curadoria, specs/2026-09-28_nova_estrutura §6)
 
-### Mortalidade infantil por causas evitáveis, por tipo de causa (grupo/subgrupo CID-10)
+### Mortalidade na primeira infância por causas evitáveis, por tipo de causa (grupo/subgrupo CID-10)
 - fonte: DataSUS (SIM, grupo/subgrupo CID-10 de causas evitáveis)
 - visualização: `obitos_causas_evitaveis_grupo_ano.png`
 - visualização: `obitos_causas_evitaveis_subgrupo_ano.png`
