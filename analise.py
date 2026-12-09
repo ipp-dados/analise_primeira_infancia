@@ -3148,6 +3148,58 @@ df_vf_cap[df_vf_cap['ano'] == 2025]
 # **Nota de curadoria:** Em 2025, as notificações de violência familiar apresentaram diferentes volumes entre as dez CAPs do município. A CAP 5.2 concentrou o maior número para todos os vínculos: 531 notificações envolvendo a mãe e 472 o pai, com taxas de 12,07 e 10,73 por mil crianças de 0 a 4 anos, as mais altas do município. Foram registrados 110 casos classificados como “outros vínculos”, também com maior concentração na CAP 5.2, que contabilizou 36 notificações. Quando os registros são relacionados à população de 0 a 4 anos, as taxas também evidenciam diferenças entre os territórios, variando de 0,09 a 0,82 notificações por mil crianças. Esse recorte permite analisar a ocorrência de “outros vínculos” considerando o tamanho da população infantil de cada CAP, além de possibilitar sua comparação com os registros dos vínculos materno e paterno e com os diferentes recortes territoriais.
 
 # %% [markdown]
+# ##### Sensibilidade das taxas territoriais de 2025 e de 2021–2025
+#
+# Cenário de 2025 para revisão de D3. O numerador do Sinan permanece em 0 a 5
+# anos. O denominador principal deste cenário é a estimativa de 0 a 5 anos,
+# com a faixa de 0 a 4 anos como comparação. Estimativa derivada dos pesos
+# territoriais do Censo 2022 (Data.Rio/IPP) e dos totais municipais Ripsa/MS.
+# Para outros vínculos em 2021–2025, a comparação mantém as notificações e
+# usa o Censo 2022 (0–4), a média Ripsa, o último ano ou crianças-ano (0–5).
+
+# %%
+sensibilidade_vf_2025 = {}
+cenarios_vf_outros_2021_2025 = {}
+for nivel, codigo, casos, estimativa in [
+    ('bairro', 'codbairro', df_vf_bairro, df_pop_anual_bairro),
+    ('ra', 'codra', df_vf_ra, df_pop_anual_ra),
+    ('cap', 'cod_ap_sms', df_vf_cap, df_pop_anual_cap),
+]:
+    faixas_pop = ['populacao_0_a_5', 'populacao_0_a_4']
+    casos_2025 = casos.loc[casos['ano'].eq(2025), ['ano', codigo, 'mae', 'pai', 'outros']]
+    pop_2025 = estimativa.loc[estimativa['ano'].eq(2025), ['ano', codigo, *faixas_pop]]
+    comparacao = casos_2025.merge(pop_2025, on=['ano', codigo], how='outer', validate='one_to_one')
+    if comparacao.isna().any().any():
+        raise ValueError(f'Cobertura incompleta no cenário de violência familiar de 2025 por {nivel}')
+    for vinculo in ('mae', 'pai', 'outros'):
+        for faixa in ('0_a_5', '0_a_4'):
+            comparacao = taxa_por_mil(comparacao, vinculo, f'populacao_{faixa}', f'taxa_por_mil_{vinculo}_{faixa}')
+    sensibilidade_vf_2025[nivel] = comparacao
+    casos_periodo = (casos.loc[casos['ano'].between(2021, 2025)]
+                     .groupby(codigo, as_index=False)['outros'].sum())
+    pop_periodo = estimativa.loc[estimativa['ano'].between(2021, 2025)]
+    if (pop_periodo.duplicated(['ano', codigo]).any()
+            or not pop_periodo.groupby(codigo)['ano'].size().eq(5).all()):
+        raise ValueError(f'Grade populacional incompleta ou duplicada no cenário acumulado por {nivel}')
+    bases = pop_periodo.groupby(codigo)['populacao_0_a_5'].agg(pop_media='mean', criancas_ano='sum')
+    bases = bases.join(pop_2025.set_index(codigo)['populacao_0_a_5'].rename('pop_ultimo_ano'))
+    censo = df_pop_04 if nivel == 'bairro' else casos.loc[casos['ano'].eq(2025)]
+    bases = bases.join(censo.set_index(codigo)['pop_0_4'].rename('pop_censo_2022'), how='outer')
+    acumulado = casos_periodo.merge(bases.reset_index(), on=codigo, how='outer', validate='one_to_one')
+    if acumulado.isna().any().any():
+        raise ValueError(f'Cobertura incompleta no cenário acumulado por {nivel}')
+    for denominador, resultado in [
+        ('pop_censo_2022', 'por_mil_censo_2022'),
+        ('pop_media', 'por_mil_pop_media'),
+        ('pop_ultimo_ano', 'por_mil_ultimo_ano'),
+        ('criancas_ano', 'por_mil_criancas_ano'),
+    ]:
+        acumulado = taxa_por_mil(acumulado, 'outros', denominador, resultado)
+    cenarios_vf_outros_2021_2025[nivel] = acumulado
+
+sensibilidade_vf_2025, cenarios_vf_outros_2021_2025
+
+# %% [markdown]
 # ### Notificações de lesão autoprovocada (0 a 5 anos)
 #
 # > O arquivo cobre **apenas lesão autoprovocada** (não a violência interpessoal total) e não separa menores de 1 ano

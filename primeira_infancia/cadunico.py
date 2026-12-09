@@ -29,6 +29,7 @@ __all__ = [
     'agrega_cadunico_familias',
     'agrega_cadunico_criancas',
     'atribui_bairro_por_cep',
+    'concilia_bairros_oficiais_cadunico',
     'suprime_celulas_pequenas',
     '_regioes_dos_bairros',
     'agrega_bairros_pequenos',
@@ -203,6 +204,63 @@ def atribui_bairro_por_cep(df, caminho='dados_locais/lista_bairros.csv'):
     out = df.copy()
     out['cep'] = out['cep'].astype(str)
     return out.merge(ref[['cep', 'bairro']], on='cep', how='left')
+
+def concilia_bairros_oficiais_cadunico(criancas, familias, ponte, codigos_malha):
+    """Audita em memória a atribuição oficial em uma única partição já selecionada.
+
+    Preserva linhas da carga e conta famílias distintas por faixa. As contagens
+    de auditoria são internas e precisam da proteção vigente antes de qualquer
+    divulgação. CEPs devem chegar como texto, com a formatação da partição.
+    """
+    pares = []
+    repeticoes = {}
+    for tabela, chave, valor in [(familias, 'id_familia', 'cep'), (ponte, 'cep', 'codigo_bairro')]:
+        dados = tabela[[chave, valor]].replace(r'^\s*$', pd.NA, regex=True).dropna()
+        unicos = dados.drop_duplicates()
+        repeticoes[chave] = len(dados) - len(unicos)
+        pares.append(unicos)
+    ceps, codigos = pares
+    familias_conflitantes = ceps.loc[ceps['id_familia'].duplicated(keep=False), 'id_familia']
+    ceps_ambiguos = codigos.loc[codigos['cep'].duplicated(keep=False), 'cep']
+    cep_por_familia = ceps.loc[~ceps['id_familia'].isin(familias_conflitantes)].set_index('id_familia')['cep']
+    codigo_por_cep = codigos.loc[~codigos['cep'].isin(ceps_ambiguos)].set_index('cep')['codigo_bairro']
+
+    familias_id = criancas['id_familia'].replace(r'^\s*$', pd.NA, regex=True)
+    cep = familias_id.map(cep_por_familia)
+    codigo = pd.to_numeric(cep.map(codigo_por_cep), errors='coerce')
+    codigo_valido = codigo.isin(codigos_malha)
+    situacao = np.select(
+        [familias_id.isna(), familias_id.isin(familias_conflitantes), cep.isna(),
+         cep.isin(ceps_ambiguos), ~cep.isin(codigo_por_cep.index), ~codigo_valido],
+        ['sem_id_familia', 'cep_familiar_conflitante', 'sem_cep_familiar',
+         'ponte_ambigua', 'sem_correspondencia', 'codigo_fora_da_malha'],
+        default='correspondencia',
+    )
+    atribuidas = criancas.assign(codbairro=codigo.where(codigo_valido).astype('Int64'), situacao_bairro=situacao)
+    totais = []
+    for idade_maxima in (4, 5):
+        faixa = atribuidas.loc[atribuidas['idade'].between(0, idade_maxima)]
+        familias_faixa = familias_id.loc[atribuidas['idade'].between(0, idade_maxima)]
+        grupos = familias_faixa.groupby(faixa['situacao_bairro'])
+        por_situacao = grupos.agg(criancas='size', familias='nunique')
+        total = pd.DataFrame({'criancas': [len(faixa)], 'familias': [familias_faixa.nunique()]}, index=['total'])
+        totais.append(pd.concat([total, por_situacao]))
+
+    pessoas = criancas['id_pessoa'].replace(r'^\s*$', pd.NA, regex=True)
+    auditoria = {
+        'linhas_sem_id_pessoa': pessoas.isna().sum(),
+        'repeticoes_de_id_pessoa': pessoas.dropna().duplicated().sum(),
+        'por_faixa': pd.concat(totais, keys=['0-4', '0-5'], names=['faixa', 'situacao_bairro']),
+        'pares_familia_cep_repetidos': repeticoes['id_familia'],
+        'pares_cep_codigo_repetidos': repeticoes['cep'],
+        'familias_com_cep_conflitante': familias_conflitantes.nunique(),
+        'ceps_com_codigo_ambiguo': ceps_ambiguos.nunique(),
+        'bairros_na_ponte': pd.to_numeric(codigo_por_cep, errors='coerce').loc[lambda s: s.isin(codigos_malha)].nunique(),
+        'bairros_com_criancas_0_a_5': atribuidas.loc[atribuidas['idade'].between(0, 5), 'codbairro'].nunique(),
+        'bairros_na_malha': len(set(codigos_malha)),
+    }
+    return atribuidas, auditoria
+
 
 def suprime_celulas_pequenas(df, colunas_denominador, colunas, limiar=_LIMIAR_SUPRESSAO_CADUNICO):
     """Regra de privacidade do CadÚnico (spec recortes_cadunico §5): devolve uma CÓPIA com
