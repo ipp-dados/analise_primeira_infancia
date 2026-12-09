@@ -418,6 +418,18 @@ assert len(df_pop_infantil) == 26 and df_pop_infantil.loc[df_pop_infantil['ano']
 df_pop_infantil.to_csv('tabelas_finais//populacao_ripsa_0_a_6_por_ano.csv', index=False)
 df_pop_infantil[['ano', 'populacao_0_a_5', 'populacao_total', 'percentual_0_a_5']]
 
+# %% [markdown]
+# #### Estimativa anual de população por bairro, RA e CAP (2000–2025)
+#
+# Estimativa derivada: pesos territoriais do Censo 2022 (Data.Rio/IPP) e totais
+# municipais Ripsa/MS em 1º de julho de cada ano. As duas faixas usam a
+# distribuição de 0 a 4 anos na malha de 2022, mantida fixa em toda a série.
+#
+# %%
+df_pop_anual_bairro, df_pop_anual_ra, df_pop_anual_cap = estima_populacao_anual_territorial(df_ripsa)
+for nivel, serie in [('bairro', df_pop_anual_bairro), ('ra', df_pop_anual_ra), ('cap', df_pop_anual_cap)]:
+    serie.to_csv(f'tabelas_finais/populacao_anual_estimada_{nivel}.csv', index=False)
+
 # %%
 serie_temporal(df_pop_infantil, 'ano', 'populacao_0_a_5', 'População de 0 a 5 anos por ano (estimativas Ripsa/MS)',
                nome_arquivo='populacao_ripsa_0_a_6_por_ano', fonte_dados=fonte_ripsa)

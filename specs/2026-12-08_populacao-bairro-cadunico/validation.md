@@ -36,12 +36,19 @@ Para o grupo de outros vínculos em 2021–2025, a soma dos cinco arquivos repro
 
 ## Critérios de aceite
 
+### Revisão da implementação em 09/12/2026
+
+- **Ambiente e testes.** Python 3.12.16 em `.venv/populacao312`. Os cinco testes de `test_populacao_territorial.py` passaram com `python -B -m unittest discover -s specs/2026-12-08_populacao-bairro-cadunico -p test_populacao_territorial.py -v`. Cobrem pesos, diferença censitária, cobertura e fechamento, perda e duplicidade de chaves, grade etária incompleta, população negativa ou ausente, total municipal nulo e o tratamento de denominador zero na taxa vigente.
+- **Integração.** Jupytext 1.19.5 converteu `analise.py` de `py:percent` para notebook em memória, preservando tipos e conteúdo das células. As 179 células de código compilaram. A célula de exportação foi executada isoladamente após a importação do pacote e a leitura do extrato Ripsa versionado, com a consulta remota bloqueada.
+- **CSV.** Duas execuções da célula produziram bytes idênticos entre si e aos três arquivos existentes em `tabelas_finais/`. Os arquivos têm chaves ano–território únicas e 4.316 linhas de bairro, 858 de RA e 260 de CAP. As agregações de bairro por RA e CAP conferem com os respectivos CSVs. Nos 26 anos e nos três níveis, o fechamento com o extrato Ripsa passou com tolerância absoluta de 10⁻⁶ pessoa. Em 2025, cada nível totaliza 320.791 habitantes de 0–4 e 393.073 de 0–5.
+- **Indicadores vigentes.** A revisão do diff confirmou que os cálculos de violência familiar e CadÚnico foram preservados. As novas séries são usadas na célula de exportação. V3 mantém a evidência da simulação de 08/12, com os numeradores e cenários de taxas descritos acima. V5–V6 aguardam D3 e a integração correspondente.
+
 | ID | Critério verificável | Situação |
 |---|---|---|
-| V1 | 166 chaves territoriais únicas, todas na malha, pesos positivos e soma a até 10⁻¹² de 1; diferença censitária de 491 reproduzida. | Confirmado na simulação. |
-| V2 | 26 anos nas duas faixas; 166 bairros, 33 RAs, 10 CAPs; diferença máxima de 10⁻⁶ pessoa em cada total anual e nível. | Confirmado na simulação. |
-| V3 | Reproduzir 1.756 e 1.404 em 2025 e 448 no grupo de outros vínculos em 2021–2025; reproduzir as taxas de exemplo a duas casas. | Confirmado na simulação. |
-| V4 | Junções territoriais sem perdas nem duplicações; validar dados faltantes, valores negativos, cobertura de idades e denominador zero. | Pendente na implementação. |
+| V1 | 166 chaves territoriais únicas, todas na malha, pesos positivos e soma a até 10⁻¹² de 1; diferença censitária de 491 reproduzida. | Confirmado na implementação e na simulação. |
+| V2 | 26 anos nas duas faixas; 166 bairros, 33 RAs, 10 CAPs; diferença máxima de 10⁻⁶ pessoa em cada total anual e nível. | Confirmado na implementação, nos CSVs e na simulação. |
+| V3 | Reproduzir 1.756 e 1.404 em 2025 e 448 no grupo de outros vínculos em 2021–2025; reproduzir as taxas de exemplo a duas casas. | Confirmado na simulação de 08/12. |
+| V4 | Junções territoriais sem perdas nem duplicações; validar dados faltantes, valores negativos, cobertura de idades e denominador zero. | Confirmado na implementação da série e nos testes. |
 | V5 | Conferir que a taxa anual usa o mesmo ano do numerador e a faixa aprovada, que 2026 parcial permanece fora e que a taxa municipal permanece igual. Para períodos acumulados, exibir a unidade aprovada. | Pendente de decisão e implementação. |
 | V6 | Conferir tabela, mapa, legenda, fonte e textos com o valor calculado; preservar contagens e vínculo e recalcular taxas depois de somar numeradores e denominadores. | Pendente na implementação. |
 | V7 | Testes sintéticos do plano passam e cobertura da ponte, códigos ambíguos e registros sem bairro aparecem na conciliação. | Pendente. |

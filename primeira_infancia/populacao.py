@@ -9,7 +9,9 @@ Censo 2022 (decisão B1). Ver `specs/2026-09-24_populacao-referencia/` e a nota 
 Extraído de analise.py sem mudança de código (specs/2026-09-28_organizacao, fase 1b).
 """
 import csv
+import json
 import os
+import numpy as np
 import pandas as pd
 import re
 import requests
@@ -25,6 +27,7 @@ __all__ = [
     '_consulta_tabnet_ripsa',
     'carrega_populacao_ripsa',
     'populacao_ripsa',
+    'estima_populacao_anual_territorial',
 ]
 
 
@@ -155,3 +158,65 @@ def populacao_ripsa(df_ripsa, idade_min=0, idade_max=5, sexo='total', anos=None)
     if anos is not None:
         d = d[d['ano'].isin(list(anos))]
     return d.groupby('ano', as_index=False)['populacao'].sum()
+
+
+def estima_populacao_anual_territorial(
+    df_ripsa,
+    caminho_censo='dados_locais/censo/pop_censo_2022_datario.csv',
+    caminho_malha='dados_locais/geo/limite_bairros_rio.geojson',
+):
+    """Retorna a população derivada de 0–4 e 0–5 por bairro, RA e CAP, em 2000–2025.
+
+    Os pesos de 0–4 do Censo 2022 são fixos nas duas faixas. As somas usam
+    valores sem arredondamento e a malha de referência de 2022.
+    """
+    from .mapas import _RA_PARA_CAP
+    from .protecao import carrega_pop_0_4_bairro
+
+    anos = range(2000, 2026)
+    idades = [str(idade) for idade in range(6)]
+    ripsa = df_ripsa.assign(idade=df_ripsa['idade'].astype(str))
+    ripsa = ripsa.loc[ripsa['ano'].isin(anos) & ripsa['idade'].isin(idades)]
+    grade = pd.MultiIndex.from_product([anos, idades, _SEXOS_TABNET_RIPSA], names=['ano', 'idade', 'sexo'])
+    chaves = pd.MultiIndex.from_frame(ripsa[['ano', 'idade', 'sexo']])
+    if chaves.has_duplicates or len(chaves) != len(grade) or not grade.isin(chaves).all():
+        raise ValueError('Ripsa: grade de ano, idade e sexo incompleta ou duplicada')
+    valores = ripsa['populacao'].to_numpy(dtype=float, na_value=np.nan)
+    if not np.isfinite(valores).all() or (valores < 0).any():
+        raise ValueError('Ripsa: população ausente, não finita ou negativa')
+    ripsa = ripsa.assign(populacao=valores)
+
+    censo = carrega_pop_0_4_bairro(caminho_censo)
+    with Path(caminho_malha).open(encoding='utf-8-sig') as arquivo:
+        feicoes = json.load(arquivo)['features']
+    malha = pd.DataFrame([feicao['properties'] for feicao in feicoes])[['codbairro', 'codra']]
+    malha = malha.astype({'codbairro': int, 'codra': int})
+    if len(censo) != 166 or len(malha) != 166 or set(censo['codbairro']) != set(malha['codbairro']):
+        raise ValueError('Censo e malha devem cobrir os mesmos 166 bairros')
+    bairros = censo.merge(malha, on='codbairro', validate='one_to_one')
+    bairros['cod_ap_sms'] = bairros['codra'].map(_RA_PARA_CAP)
+    if bairros['cod_ap_sms'].isna().any() or bairros['codra'].nunique() != 33 or bairros['cod_ap_sms'].nunique() != 10:
+        raise ValueError('Malha deve cobrir 33 RAs e 10 CAPs com correspondência completa')
+    base = bairros['pop_0_4'].to_numpy(dtype=float, na_value=np.nan)
+    if not np.isfinite(base).all() or (base <= 0).any() or base.sum() != 310157:
+        raise ValueError('Censo: pesos exigem populações positivas e total territorial de 310.157')
+    bairros['peso_censo_2022'] = base / 310157
+
+    faixas = {4: 'populacao_0_a_4', 5: 'populacao_0_a_5'}
+    totais = pd.concat([
+        populacao_ripsa(ripsa, 0, idade).set_index('ano')['populacao'].rename(coluna)
+        for idade, coluna in faixas.items()
+    ], axis=1)
+    if (totais <= 0).any().any():
+        raise ValueError('Ripsa: cada ano e faixa deve ter população municipal positiva')
+    bairros = bairros.merge(totais.reset_index(), how='cross')
+    colunas = list(faixas.values())
+    bairros[colunas] = bairros[colunas].mul(bairros['peso_censo_2022'], axis=0)
+    bairro = bairros.sort_values(['ano', 'codbairro'], ignore_index=True)
+    ra = bairro.groupby(['ano', 'codra'], as_index=False)[colunas].sum()
+    cap = bairro.groupby(['ano', 'cod_ap_sms'], as_index=False)[colunas].sum()
+    for serie in (bairro, ra, cap):
+        fechamento = serie.groupby('ano')[colunas].sum()
+        if not np.allclose(fechamento, totais, rtol=0, atol=1e-6):
+            raise ValueError('Estimativa territorial não fecha com o total anual da Ripsa')
+    return bairro, ra, cap

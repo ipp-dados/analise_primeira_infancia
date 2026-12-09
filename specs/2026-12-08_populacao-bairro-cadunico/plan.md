@@ -2,6 +2,8 @@
 
 ## Bloco 1 — Estimativa e violência familiar
 
+D1 e a faixa de D2 foram aprovadas. A seção de população de `analise.py` gera os três CSVs `tabelas_finais/populacao_anual_estimada_{bairro,ra,cap}.csv`, com ano, código do território e as duas faixas. A tabela de bairro inclui a base censitária, o peso e os códigos usados na agregação. A integração aos indicadores aguarda D3, conforme a evidência sobre o denominador vigente registrada na especificação.
+
 1. Ler o CSV territorial do Data.Rio por `codbairro`, o GeoJSON oficial e o extrato municipal da Ripsa. Reutilizar, na implementação futura, `carrega_populacao_ripsa`, `populacao_ripsa` e `carrega_pop_0_4_bairro`. Verificar chaves únicas e presença de ambos os sexos para cada idade e ano. Comparar o SIDRA 9606 com o total territorial e registrar a diferença sem rateá-la.
 2. Calcular `peso = pop_0_4_bairro / 310157` e multiplicar pelo total Ripsa de cada ano e faixa. Usar `codbairro → codra → CAP` do GeoJSON e de `_RA_PARA_CAP` em `primeira_infancia/mapas.py`. Conferir o fechamento nos três níveis. Se for necessário disponibilizar contagens inteiras, avaliar um arredondamento com preservação do total municipal antes de adotar.
 3. Reusar as definições de vínculos de `primeira_infancia/protecao.py`. Comparar os cenários em 2025 e no acumulado de 2021–2025 com o numerador fixo. Na implementação futura, adequar a junção para ano e código territorial, reutilizar `taxa_por_mil` e conferir as tabelas, mapas, legendas e textos que consomem as saídas. Manter o ano parcial de 2026 fora da série de violência familiar e preservar a taxa municipal atual.
@@ -26,6 +28,7 @@ Uma view de leitura com as colunas e partições autorizadas pode substituir cad
 
 - `analise.py` chama `load_dotenv()`. `connect_db_ctpe` lê `db_name`, `user`, `password_db`, `host` e `port` e usa `postgresql+psycopg` com codificação UTF-8. Receber credenciais pelo canal institucional e usar o ambiente de execução ou o `.env` local ignorado pelo Git. O conector atual não define configuração explícita de TLS; confirmar como aplicar as exigências do CTPE antes de conectar.
 - Em 08/12, o `.env.example` lista as cinco chaves, o `.env` está ausente e nenhuma chave foi detectada no ambiente do processo. O Python consultado é 3.14.10, sem `psycopg` e com SQLAlchemy 2.0.49. Preparar e identificar o kernel do projeto, cujo ambiente de referência é Python 3.12, com `python-dotenv==1.2.2`, `SQLAlchemy==2.0.51` e `psycopg[binary]==3.3.4`, conforme `requirements.txt`.
+- Em 09/12, no IPP, foi criado o ambiente Conda isolado `.venv/populacao312`, com Python 3.12.16. Para usar seu kernel, iniciar o JupyterLab pelo interpretador desse ambiente a partir da raiz do projeto.
 - Com o acesso liberado, verificar conexão e identidade dos objetos em sessão somente de leitura. Conferir banco, `search_path`, nomes qualificados, tipos, permissões e partições; consultar a de 2026-07-10 se disponível. Registrar somente resultados técnicos e agregados, sem URL de conexão, credenciais, chaves ou CEPs.
 
 | Entrada a migrar | Impacto e proposta futura |
