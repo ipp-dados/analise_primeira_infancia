@@ -424,7 +424,7 @@ serie_temporal(df_pop_infantil, 'ano', 'populacao_0_a_5', 'População de 0 a 5 
 
 # %% [markdown]
 # <!-- nota-curadoria:populacao_ripsa_0_a_6_por_ano -->
-# **Nota de curadoria:** As estimativas Ripsa/MS permitem estimar a evolução anual da população de 0 a 5 anos no município do Rio de Janeiro entre 2000 e 2025. Aqui vale uma nota metodológica, pois devido a diversos problemas o Censo 2022 apresentou significativa subnotificação de crianças, o que já é comum em censo demográficos, mas foi amplificado no caso citado. Dessa forma, o próprio IBGE alterou em 2024 sua metodologia de estimativa populacional para utilizar também estimativas do Ripsa/MS. Nessa estimativa, o grupo passou de 598.322 crianças em 2000 para 393.073 em 2025, redução de aproximadamente 34% e condizente com a queda de nascidos vivos.
+# **Nota de curadoria:** As estimativas Ripsa/MS permitem projetar a evolução anual da população de 0 a 5 anos no município do Rio de Janeiro entre 2000 e 2025. Aqui vale uma nota metodológica, pois devido a diversos problemas o Censo 2022 apresentou significativa subnotificação de crianças, o que já é comum em censo demográficos, mas foi amplificado no caso citado. Dessa forma, o próprio IBGE alterou em 2024 sua metodologia de estimativa populacional para utilizar também estimativas do Ripsa/MS. Nessa estimativa, o grupo passou de 598.322 crianças em 2000 para 393.073 em 2025, redução de aproximadamente 34% e condizente com a queda de nascidos vivos.
 
 # %%
 serie_temporal(df_pop_infantil, 'ano', 'percentual_0_a_5', 'Participação de 0 a 5 anos na população total (%, estimativas Ripsa/MS)',
@@ -473,7 +473,7 @@ serie_temporal(df_pop_infantil, 'ano', 'percentual_0_a_5', 'Participação de 0 
 # #### Recorte 0 a 5 anos (grupo `'0-5'` do CTPE)
 
 # %%
-fonte_cadunico = 'CadÚnico (extração CTPE)'
+fonte_cadunico = 'CadÚnico (SMAS)'
 
 #Banco CTPE
 engine = connect_db_ctpe()
@@ -1013,7 +1013,7 @@ df_criancas_silver = carrega_criancas_cadunico_silver(engine)
 fonte_cadunico_silver = fonte_cadunico_com_particao(df_criancas_silver['data_particao'].max())
 # rodapé dos mapas desta subseção: bairro pela ponte do banco (oficial), não pelos Correios como em fonte_mapa_cadunico
 # (quebras de linha: numa linha só o rodapé invade a atribuição do basemap)
-fonte_mapa_cadunico_silver = (f"{fonte_cadunico_silver}. Bairro pelo CEP da família (correspondência CEP-bairro do CTPE)."
+fonte_mapa_cadunico_silver = (f"{fonte_cadunico_silver}. Bairro pelo CEP da família (correspondência CEP-bairro da base municipal)."
                               "\nBairros com menos de 20 casos (no grupo, no complemento ou na base) mostram a taxa"
                               "\ndo conjunto dos bairros pequenos da sua Região Administrativa")
 assert len(df_criancas_silver) == len(df_original), 'silver de pessoas e silver geral divergem no nº de crianças de 0 a 5'
@@ -1148,7 +1148,7 @@ for _col, _rot, _titulo, _legenda, _nome in [
         cmap=_CORES_TEMA_MAPA['cadunico'], bins=_BINS_N_MORADIA_CADUNICO[_nome],
         legenda_titulo=_rot.replace('Crianças em ', 'Crianças em\n'),
         # rodapé próprio: o de fonte_mapa_cadunico_silver fala da taxa do conjunto, que não vale para contagem
-        fonte_dados=(f"{fonte_cadunico_silver}. Bairro pelo CEP da família (correspondência CEP-bairro do CTPE)."
+        fonte_dados=(f"{fonte_cadunico_silver}. Bairro pelo CEP da família (correspondência CEP-bairro da base municipal)."
                      + ('\nMais de 2 pessoas por dormitório.' if _nome == 'adensamento'
                         else '\nInadequação: metodologia da Fundação João Pinheiro.')
                      + '\nBairros com menos de 20 casos ficam sem cor: estão somados por RA ou AP'
@@ -3341,6 +3341,204 @@ grafico_barra_agrupado(
 # %% [markdown]
 # <!-- nota-curadoria:violencia_familiar_taxa_top_bairros_2025 -->
 # **Nota de curadoria:** Em 2025, entre os bairros com pelo menos 100 crianças de 0 a 4 anos, Barra de Guaratiba apresentou a maior taxa de notificações para os dois vínculos, com 206,73 por 1.000 crianças para mãe e 163,46 para pai. Pedra de Guaratiba e Santíssimo também apresentaram taxas elevadas para ambos os vínculos. A comparação entre os bairros considera a população infantil como denominador, permitindo analisar as notificações de forma proporcional ao número de crianças. A seleção contempla apenas bairros com 100 ou mais crianças de 0 a 4 anos, conforme o critério utilizado na construção do indicador.
+
+# %% [markdown]
+# ---
+# ## 🔮 Prognóstico 2026-2036 (apêndice do relatório)
+#
+# Apêndice de prognóstico do PDF (`specs/2026-12-09_apendice_prognostico`; texto em
+# `relatorio/latex/capitulos/apendice_prognostico.tex`). Reproduz e corrige as planilhas da equipe (fora do git):
+# - **População de 0 a 5 anos e nascidos vivos:** Holt aditivo (nível e tendência, sem sazonalidade), validado com
+#   treino até 2020 e teste 2021-2025. No da população, α ≈ β ≈ 1: o modelo só prolonga a queda do último ano.
+# - **População por idade por coorte (D3):** P(a, t) = NV(t−a) × f(a), f(a) = Ripsa(a, 2025) ÷ NV(2025−a). É a
+#   população usada nas metas; a divisão 0-3/4-5 da planilha (queda de 2025 de cada faixa) contradizia os
+#   nascimentos projetados.
+# - **Matrículas esperadas 2020-2022:** tendência linear da taxa de atendimento 2013-2019 × população observada.
+# - **Óbitos de 0 a 5 anos:** série da SES-RJ (`dados_locais/mortalidade/obitos_0_a_5_ses_rj_2006_2025.csv`,
+#   outra fonte que o capítulo de mortalidade, SMS-Rio), cenário de fator 0,982 × 0,988 ao ano (premissas da equipe).
+# - **Moradia (D1):** CadÚnico de julho (partição 2026-07-10, já em `tabelas_finais/`), crianças de 0 a 5 anos com ao
+#   menos uma inadequação de infraestrutura (FJP), sem consulta ao banco; 3 cenários de taxa anual constante.
+#
+# Só lê `tabelas_finais/` e `dados_locais/` -- pode rodar sozinha depois do setup.
+
+# %%
+ANO_BASE_PROG, ANO_FIM_PROG, FIM_TREINO_PROG = 2025, 2036, 2020
+ANOS_DESTAQUE_PROG = [2026, 2028, 2031, 2036]
+fonte_prog_ripsa_sinasc = ('Estimativas populacionais Ripsa/Ministério da Saúde (2000-2025); nascidos vivos: SINASC '
+                           '(SMS-Rio, 2006-2025); projeção IPP')
+fonte_prog_inep = 'Censo Escolar (INEP), microdados; população: estimativas Ripsa/Ministério da Saúde; projeção IPP'
+fonte_prog_obitos = 'Tabnet da Secretaria de Estado de Saúde (SES-RJ), mortalidade de residentes de 0 a 5 anos; cenário IPP'
+fonte_prog_cadunico = 'Cadastro Único (SMAS), partição 2026-07-10, crianças de 0 a 5 anos; cenários IPP'
+
+pop_idade_prog = pd.read_csv('tabelas_finais/populacao_ripsa_0_a_6_por_ano.csv').set_index('ano')
+nascidos_prog = pd.read_csv('tabelas_finais/nascidos_vivos_por_ano.csv', index_col=0).set_index('ano')['nascidos vivos']
+mat_prog = pd.read_csv('tabelas_finais/matriculas_0_a_5_por_ano.csv').set_index('ano')
+
+holt_pop = holt_valida_projeta(pop_idade_prog['populacao_0_a_5'], FIM_TREINO_PROG, ANO_FIM_PROG)
+holt_nasc = holt_valida_projeta(nascidos_prog, FIM_TREINO_PROG, ANO_FIM_PROG)
+linear_nasc = linear_valida(nascidos_prog, FIM_TREINO_PROG)
+fatores_prog = fatores_coorte(pop_idade_prog, nascidos_prog, ANO_BASE_PROG)
+nascidos_completos = pd.concat([nascidos_prog, holt_nasc['projecao']])
+pop_coorte_prog = populacao_coorte(nascidos_completos, fatores_prog, range(ANO_BASE_PROG + 1, ANO_FIM_PROG + 1))
+valid_coorte = valida_coorte(pop_idade_prog, nascidos_prog, FIM_TREINO_PROG)
+print(f"Holt população: alfa={holt_pop['alfa']:.3f} beta={holt_pop['beta']:.3f}; "
+      f"nascimentos: alfa={holt_nasc['alfa']:.3f} beta={holt_nasc['beta']:.3f}")
+print('Fatores de coorte (Ripsa 2025 ÷ nascidos vivos):', {a: round(f, 3) for a, f in fatores_prog.items()})
+
+_modelos = [('População de 0 a 5 anos', 'Holt direto', holt_pop['metricas']),
+            ('População de 0 a 5 anos', 'Coorte (nascidos vivos projetados por Holt)', valid_coorte),
+            ('Nascidos vivos', 'Holt', holt_nasc['metricas']),
+            ('Nascidos vivos', 'Tendência linear', linear_nasc)]
+df_valid_prog = pd.DataFrame([{'Série': s_, 'Modelo': m_, 'Erro absoluto médio (crianças ou nascimentos)': round(v['mae']), 'RMSE': round(v['rmse']),
+                               'MAPE (%)': round(v['mape'], 1)} for s_, m_, v in _modelos])
+df_valid_prog.to_csv('tabelas_finais/prognostico_validacao.csv', index=False)
+df_valid_prog
+
+# %%
+# série completa (figura) e anos de destaque (tabela). A projeção traz o valor de 2025 para as linhas se encontrarem
+anos_prog = range(2000, ANO_FIM_PROG + 1)
+df_pop_prog = pd.DataFrame({'ano': list(anos_prog)})
+df_pop_prog['populacao_observada'] = df_pop_prog['ano'].map(pop_idade_prog['populacao_0_a_5'])
+df_pop_prog['populacao_holt'] = df_pop_prog['ano'].map(holt_pop['projecao'])
+df_pop_prog['populacao_coorte'] = df_pop_prog['ano'].map(pop_coorte_prog.set_index('ano')['pop_0_a_5'])
+df_pop_prog['nascidos_observados'] = df_pop_prog['ano'].map(nascidos_prog)
+df_pop_prog['nascidos_holt'] = df_pop_prog['ano'].map(holt_nasc['projecao'])
+_base = df_pop_prog['ano'] == ANO_BASE_PROG
+for proj, obs in (('populacao_holt', 'populacao_observada'), ('populacao_coorte', 'populacao_observada'),
+                  ('nascidos_holt', 'nascidos_observados')):
+    df_pop_prog.loc[_base, proj] = df_pop_prog.loc[_base, obs]
+df_pop_prog.round(0).to_csv('tabelas_finais/prognostico_populacao_nascimentos_serie.csv', index=False)
+
+_sel = df_pop_prog.set_index('ano')
+df_pop_anos = pd.DataFrame({
+    'Ano': ['2000', '2006', '2025'] + [str(a) for a in ANOS_DESTAQUE_PROG[1:]],
+    'População de 0 a 5 anos': [_sel.loc[2000, 'populacao_observada'], _sel.loc[2006, 'populacao_observada'],
+                                _sel.loc[2025, 'populacao_observada']]
+                               + [_sel.loc[a, 'populacao_coorte'] for a in ANOS_DESTAQUE_PROG[1:]],
+    'População de 0 a 5 anos (Holt direto)': [np.nan, np.nan, np.nan] + [_sel.loc[a, 'populacao_holt'] for a in ANOS_DESTAQUE_PROG[1:]],
+    'Nascidos vivos': [np.nan, _sel.loc[2006, 'nascidos_observados'], _sel.loc[2025, 'nascidos_observados']]
+                      + [_sel.loc[a, 'nascidos_holt'] for a in ANOS_DESTAQUE_PROG[1:]],
+}).round(0)
+df_pop_anos = df_pop_anos.astype({c: 'Int64' for c in df_pop_anos.select_dtypes('number').columns})
+df_pop_anos.to_csv('tabelas_finais/prognostico_populacao_nascimentos_anos.csv', index=False)
+df_pop_anos
+
+# %%
+serie_observada_projetada(
+    df_pop_prog, 'ano',
+    {'Observada (Ripsa) e projeção por coorte': ('populacao_observada', 'populacao_coorte'),
+     'Projeção por Holt direto (comparação)': (None, 'populacao_holt')},
+    titulo='População de 0 a 5 anos, observada (2000-2025) e projetada (2026-2036)',
+    nome_arquivo='prognostico_populacao_0_a_5', ylabel='Crianças de 0 a 5 anos',
+    fonte_dados=fonte_prog_ripsa_sinasc, ano_base=ANO_BASE_PROG)
+serie_observada_projetada(
+    df_pop_prog[df_pop_prog['ano'] >= 2006], 'ano', {'Nascidos vivos': ('nascidos_observados', 'nascidos_holt')},
+    titulo='Nascidos vivos, observados (2006-2025) e projetados (2026-2036)',
+    nome_arquivo='prognostico_nascidos_vivos', ylabel='Nascidos vivos por ano',
+    fonte_dados=fonte_prog_ripsa_sinasc, ano_base=ANO_BASE_PROG)
+
+# %%
+# matrículas esperadas sem a pandemia (2020-2022)
+df_esp = matriculas_esperadas(mat_prog)
+_lac = df_esp.pivot(index='ano', columns='faixa', values='lacuna')
+_def = df_esp.pivot(index='ano', columns='faixa', values='deficit')
+df_perdidas = pd.DataFrame({
+    'Ano': [str(a) for a in _lac.index] + ['Soma dos déficits positivos', 'Saldo com sinais'],
+    '0 a 3 anos: lacuna': list(_lac['0_a_3']) + [_def['0_a_3'].sum(), _lac['0_a_3'].sum()],
+    '4 a 5 anos: lacuna': list(_lac['4_a_5']) + [_def['4_a_5'].sum(), _lac['4_a_5'].sum()],
+    'Déficits positivos (total)': list(_def.sum(axis=1)) + [_def.values.sum(), _lac.values.sum()],
+}).round(0)
+df_perdidas = df_perdidas.astype({c: 'Int64' for c in df_perdidas.columns[1:]})
+df_perdidas.to_csv('tabelas_finais/prognostico_matriculas_perdidas.csv', index=False)
+
+df_mat_esp = mat_prog.loc[2013:2022, ['matriculas_0_a_3', 'matriculas_4_a_5']].reset_index()
+for faixa in ('0_a_3', '4_a_5'):
+    esp = df_esp[df_esp['faixa'] == faixa].set_index('ano')['esperado']
+    df_mat_esp[f'esperadas_{faixa}'] = df_mat_esp['ano'].map(esp)
+    df_mat_esp.loc[df_mat_esp['ano'] == 2019, f'esperadas_{faixa}'] = df_mat_esp.loc[df_mat_esp['ano'] == 2019, f'matriculas_{faixa}']
+serie_observada_projetada(
+    df_mat_esp, 'ano', {'0 a 3 anos': ('matriculas_0_a_3', 'esperadas_0_a_3'),
+                        '4 a 5 anos': ('matriculas_4_a_5', 'esperadas_4_a_5')},
+    titulo='Matrículas observadas (2013-2022) e esperadas sem a pandemia (2020-2022)',
+    nome_arquivo='prognostico_matriculas_esperadas', ylabel='Matrículas por ano',
+    fonte_dados=fonte_prog_inep + '; esperado: tendência da taxa de atendimento 2013-2019', ano_base=2019,
+    rotulo_marco='esperado sem a pandemia')
+
+# matrículas por rede (observadas): recuperação de 2022
+_r = mat_prog.loc[2019:2022, ['matriculas_publica', 'matriculas_privada', 'matriculas']]
+df_rede = pd.DataFrame({'Ano': [str(a) for a in _r.index] + ['Diferença 2021-2022'],
+                        'Rede pública': list(_r['matriculas_publica']) + [_r.loc[2022, 'matriculas_publica'] - _r.loc[2021, 'matriculas_publica']],
+                        'Rede privada': list(_r['matriculas_privada']) + [_r.loc[2022, 'matriculas_privada'] - _r.loc[2021, 'matriculas_privada']],
+                        'Total': list(_r['matriculas']) + [_r.loc[2022, 'matriculas'] - _r.loc[2021, 'matriculas']]})
+df_rede.to_csv('tabelas_finais/prognostico_matriculas_rede.csv', index=False)
+df_perdidas
+
+# %%
+# metas de atendimento 2026-2036 sobre a população por coorte (D3)
+taxas_2025 = {f: mat_prog.loc[ANO_BASE_PROG, f'matriculas_{f}'] / mat_prog.loc[ANO_BASE_PROG, f'populacao_{f}']
+              for f in ('0_a_3', '4_a_5')}
+METAS_ATENDIMENTO = {'0_a_3': 0.60, '4_a_5': 1.00}
+df_metas = metas_matriculas(pop_coorte_prog, taxas_2025, METAS_ATENDIMENTO)
+print('Taxas de 2025:', {f: round(100 * t, 2) for f, t in taxas_2025.items()})
+df_metas.round(0).to_csv('tabelas_finais/prognostico_metas_matriculas_serie.csv', index=False)
+_m = df_metas.set_index('ano').loc[ANOS_DESTAQUE_PROG]
+df_metas_anos = pd.DataFrame({
+    'Ano': [str(a) for a in _m.index], 'População de 0 a 5 anos': _m['pop_0_a_5'],
+    'Matrículas de referência': _m['referencia_0_a_5'], 'Matrículas para as metas': _m['necessarias_0_a_5'],
+    'Adicionais: 0 a 3 anos': _m['adicionais_0_a_3'], 'Adicionais: 4 a 5 anos': _m['adicionais_4_a_5'],
+    'Adicionais: total': _m['adicionais_0_a_5']}).round(0)
+df_metas_anos = df_metas_anos.astype({c: 'Int64' for c in df_metas_anos.select_dtypes('number').columns})
+df_metas_anos.to_csv('tabelas_finais/prognostico_metas_matriculas.csv', index=False)
+_lg = df_metas.melt(id_vars='ano', value_vars=['adicionais_0_a_3', 'adicionais_4_a_5'], var_name='faixa', value_name='adicionais')
+_lg['faixa'] = _lg['faixa'].map({'adicionais_0_a_3': '0 a 3 anos (meta de 60%)', 'adicionais_4_a_5': '4 a 5 anos (meta de 100%)'})
+_lg['ano'] = _lg['ano'].astype(str)
+grafico_barra_agrupado(
+    _lg.round(0), categoria='ano', valor='adicionais', agrupador='faixa',
+    titulo='Matrículas adicionais para as metas de atendimento, por faixa de idade (2026-2036)',
+    nome_arquivo='prognostico_matriculas_adicionais', ylabel='Matrículas adicionais', legend_title='Faixa',
+    rotacao_x=0, fonte_dados=fonte_prog_inep)
+df_metas_anos
+
+# %%
+# óbitos de 0 a 5 anos: série SES-RJ e cenário da equipe (queda de 1,8% das coortes e 1,2% de mortalidade ao ano)
+obitos_prog = pd.read_csv('dados_locais/mortalidade/obitos_0_a_5_ses_rj_2006_2025.csv').set_index('ano')
+FATOR_OBITOS = (1 - 0.018) * (1 - 0.012)
+proj_obitos = projeta_fator_constante(obitos_prog.loc[ANO_BASE_PROG, 'obitos_0_a_5'], FATOR_OBITOS, ANO_BASE_PROG, ANO_FIM_PROG)
+df_obitos_prog = pd.DataFrame({'ano': range(2006, ANO_FIM_PROG + 1)})
+df_obitos_prog['obitos_observados'] = df_obitos_prog['ano'].map(obitos_prog['obitos_0_a_5'])
+df_obitos_prog['obitos_cenario'] = df_obitos_prog['ano'].map(proj_obitos)
+df_obitos_prog.round(1).to_csv('tabelas_finais/prognostico_obitos_0_a_5_serie.csv', index=False)
+serie_observada_projetada(
+    df_obitos_prog, 'ano', {'Óbitos de 0 a 5 anos': ('obitos_observados', 'obitos_cenario')},
+    titulo='Óbitos de crianças de 0 a 5 anos, observados (2006-2025) e cenário (2026-2036)',
+    nome_arquivo='prognostico_obitos_0_a_5', ylabel='Óbitos por ano', fonte_dados=fonte_prog_obitos, ano_base=ANO_BASE_PROG)
+df_obitos_anos = pd.DataFrame({'Ano': ['2006', '2024', '2025', '2030', '2036'],
+                               'Óbitos de 0 a 5 anos': [obitos_prog.loc[2006, 'obitos_0_a_5'], obitos_prog.loc[2024, 'obitos_0_a_5'],
+                                                        obitos_prog.loc[2025, 'obitos_0_a_5'], proj_obitos[2030], proj_obitos[2036]],
+                               'Tipo': ['Observado', 'Observado', 'Base observada', 'Cenário', 'Cenário']}).round(0)
+df_obitos_anos = df_obitos_anos.astype({c: 'Int64' for c in df_obitos_anos.select_dtypes('number').columns})
+df_obitos_anos.to_csv('tabelas_finais/prognostico_obitos_0_a_5.csv', index=False)
+df_obitos_anos
+
+# %%
+# moradia (D1): crianças de 0 a 5 anos com ao menos uma inadequação de infraestrutura (FJP), CadÚnico de julho
+_res = pd.read_csv('tabelas_finais/cadunico_moradia_resumo_0_a_5_2026.csv').set_index('Indicador')
+base_infra = int(_res.loc['Inadequação de infraestrutura', 'Crianças'])
+CENARIOS_MORADIA = {'Demográfico (−1,1% ao ano)': -0.011, 'Inercial (+0,5% ao ano)': 0.005,
+                    'Intervenção (−5,0% ao ano)': -0.050}
+df_cen_moradia = cenarios_taxa_constante(base_infra, CENARIOS_MORADIA, 2026, ANO_FIM_PROG).round(0)
+df_cen_moradia.to_csv('tabelas_finais/prognostico_moradia_cenarios_serie.csv', index=False)
+_c = df_cen_moradia.set_index('ano').loc[ANOS_DESTAQUE_PROG].reset_index().rename(columns={'ano': 'Ano'})
+_c['Ano'] = _c['Ano'].astype(str)
+_c = _c.astype({c: 'Int64' for c in _c.columns[1:]})
+_c.to_csv('tabelas_finais/prognostico_moradia_cenarios.csv', index=False)
+_plot = df_cen_moradia.copy()
+serie_observada_projetada(
+    _plot, 'ano', {nome: (None, nome) for nome in CENARIOS_MORADIA},
+    titulo='Crianças de 0 a 5 anos com inadequação de infraestrutura no domicílio: cenários (2026-2036)',
+    nome_arquivo='prognostico_moradia_cenarios', ylabel='Crianças de 0 a 5 anos', fonte_dados=fonte_prog_cadunico,
+    ano_base=2026, rotulo_marco='cenários')
+_c
 
 # %% [markdown]
 # ---

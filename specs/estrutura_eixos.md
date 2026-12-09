@@ -217,7 +217,7 @@
 - nota: recorte por sexo ainda não extraído do SIM (antes o item sumia do relatório em silêncio, sem arquivo e sem status)
 
 ### Crianças até 72 meses no CadÚnico em relação à população do município
-- fonte: Cadastro Único (extração CTPE, jul/2026); população: estimativas Ripsa/Ministério da Saúde (2025)
+- fonte: Cadastro Único (SMAS, jul/2026); população: estimativas Ripsa/Ministério da Saúde (2025)
 - tabela: `cadunico_razao_populacao_0_a_5_2026.csv`
 - nota: razão municipal (200.784 ÷ 393.073 ≈ 51,1% na partição 2026-07-10). Cadastro de 2026 sobre estimativa de 2025; não é a cobertura exata do cadastro. Item novo da rodada `populacao-referencia` (A4), fora do catálogo original
 - nota: movido de Inclusão para Prioridade (specs/2026-09-28_nova_estrutura)
@@ -225,7 +225,7 @@
 
 ### Crianças até 72 meses no Cadastro Único (número)
 - nota: nome no catálogo da equipe: "Crianças até 6 anos no Cadastro Único (número)"; título com "até 72 meses" (0 a 5 anos completos, faixa padrão do projeto) desde 2026-09-29 (specs/2026-09-29_pendencias D9, D18; substitui a decisão C-D2 de specs/2026-09-24_populacao-referencia)
-- fonte: Cadastro Único (extração CTPE)
+- fonte: Cadastro Único (SMAS)
 - visualização: `cadunico_criancas_por_idade.png`
 - mapa: `mapa_cadunico_criancas_bairro_2026.png`
 - mapa: `mapa_cadunico_criancas_0_a_4_bairro_2026.png`
@@ -234,21 +234,21 @@
 - tabela: `cadunico_por_bairro_ate_4_2026.csv`
 - tabela: `tabela_mapa_cadunico_criancas_2026.csv`
 - tabela: `tabela_mapa_cadunico_criancas_0_a_4_2026.csv`
-- nota: faixa real 0 a 5 anos completos (grupo "0-6" do CTPE); os arquivos `_0_a_4`/`ate_4` são o recorte de 0 a 4 anos
+- nota: faixa real 0 a 5 anos completos (grupo "0-6" da base municipal); os arquivos `_0_a_4`/`ate_4` são o recorte de 0 a 4 anos
 - nota: movido de Família e Cuidados para Prioridade (specs/2026-09-28_nova_estrutura); posto logo depois da razão CadÚnico/população, antes dos recortes de famílias (sugestão S2 da rodada: a contagem-base vem antes dos cortes)
 
 ### Famílias com crianças até 72 meses no Cadastro Único (número)
 - nota: nome no catálogo da equipe: "Famílias com crianças até 6 anos no Cadastro Único (número)"; título com "até 72 meses" (0 a 5 anos completos, faixa padrão do projeto) desde 2026-09-29 (specs/2026-09-29_pendencias D9, D18; substitui a decisão C-D2 de specs/2026-09-24_populacao-referencia)
-- fonte: Cadastro Único (extração CTPE)
+- fonte: Cadastro Único (SMAS)
 - visualização: `cadunico_familias_por_idade.png`
 - tabela: `cadunico_por_idade_2026.csv`
 - tabela: `cadunico_por_bairro_2026.csv`
-- nota: faixa real 0 a 5 anos completos (grupo "0-6" do CTPE)
+- nota: faixa real 0 a 5 anos completos (grupo "0-6" da base municipal)
 - nota: movido de Família e Cuidados para Prioridade (specs/2026-09-28_nova_estrutura)
 
 ### Famílias com crianças até 72 meses no Cadastro Único, por renda
 - nota: nome no catálogo da equipe: "Famílias com crianças até 6 anos no Cadastro Único, por renda"; título com "até 72 meses" (0 a 5 anos completos, faixa padrão do projeto) desde 2026-09-29 (specs/2026-09-29_pendencias D9, D18; substitui a decisão C-D2 de specs/2026-09-24_populacao-referencia)
-- fonte: Cadastro Único (extração CTPE)
+- fonte: Cadastro Único (SMAS)
 - visualização: `cadunico_familias_por_faixa_renda.png`
 - visualização: `cadunico_criancas_por_faixa_renda.png`
 - tabela: `cadunico_por_faixa_renda_2026.csv`
@@ -256,7 +256,7 @@
 
 ### Famílias no CadÚnico com crianças até 72 meses, por sexo
 - nota: nome no catálogo da equipe: "Famílias no CadÚnico com crianças até 6 anos, por sexo"; título com "até 72 meses" (0 a 5 anos completos, faixa padrão do projeto) desde 2026-09-29 (specs/2026-09-29_pendencias D9, D18; substitui a decisão C-D2 de specs/2026-09-24_populacao-referencia)
-- fonte: Cadastro Único (extração CTPE)
+- fonte: Cadastro Único (SMAS)
 - visualização: `cadunico_criancas_por_sexo.png`
 - visualização: `cadunico_familias_por_sexo_criancas.png`
 - tabela: `cadunico_por_sexo_2026.csv`
@@ -266,7 +266,7 @@
 
 ### Famílias no CadÚnico com crianças até 72 meses, por raça/cor
 - nota: nome no catálogo da equipe: "Famílias no CadÚnico com crianças até 6 anos, por raça/cor"; título com "até 72 meses" (0 a 5 anos completos, faixa padrão do projeto) desde 2026-09-29 (specs/2026-09-29_pendencias D9, D18; substitui a decisão C-D2 de specs/2026-09-24_populacao-referencia)
-- fonte: Cadastro Único (extração CTPE)
+- fonte: Cadastro Único (SMAS)
 - eixo transversal: Proteção
 - visualização: `cadunico_criancas_por_raca_cor.png`
 - visualização: `cadunico_familias_por_raca_cor.png`
@@ -279,21 +279,21 @@
 ## 🤝 Inclusão
 
 ### Crianças no CadÚnico com alguma deficiência
-- fonte: Cadastro Único (extração CTPE, jul/2026)
+- fonte: Cadastro Único (SMAS, jul/2026)
 - mapa: `mapa_percentual_cadunico_criancas_deficiencia_bairro_2026.png`
 - tabela_no_texto: `cadunico_deficiencia_criancas_0_a_5_2026.csv`
 - tabela: `cadunico_deficiencia_criancas_0_a_5_2026.csv`
 - tabela: `tabela_mapa_cadunico_deficiencia_bairro_2026.csv`
-- nota: silver nova (`silver_cadunico_pessoas`, partição 2026-07-10), crianças de 0 a 5 anos; bairro pela ponte CEP → código do CTPE (D2); era pendente até specs/2026-10-06_cadunico_inclusao_moradia
+- nota: silver nova (`silver_cadunico_pessoas`, partição 2026-07-10), crianças de 0 a 5 anos; bairro pela ponte CEP → código da base municipal (D2); era pendente até specs/2026-10-06_cadunico_inclusao_moradia
 
 ### Famílias no CadÚnico com criança com deficiência
-- fonte: Cadastro Único (extração CTPE, jul/2026)
+- fonte: Cadastro Único (SMAS, jul/2026)
 - tabela_no_texto: `cadunico_deficiencia_familias_0_a_5_2026.csv`
 - tabela: `cadunico_deficiencia_familias_0_a_5_2026.csv`
 - nota: famílias com ao menos uma criança de 0 a 5 com deficiência; inclui as que recebem BPC por deficiência (atributo da família, A3) — substitui o item pontual "com deficiência e acesso ao BPC" (ago/2026, D1); era pendente até specs/2026-10-06_cadunico_inclusao_moradia
 
 ### Crianças no CadÚnico por tipo de deficiência
-- fonte: Cadastro Único (extração CTPE, jul/2026)
+- fonte: Cadastro Único (SMAS, jul/2026)
 - visualização: `cadunico_criancas_por_tipo_deficiencia.png`
 - tabela: `cadunico_tipos_deficiencia_0_a_5_2026.csv`
 - nota: tipos não exclusivos (as barras não somam); era pendente até specs/2026-10-06_cadunico_inclusao_moradia
@@ -359,7 +359,7 @@
 - nota: cobertura_vacinal_epi_comparativo_anos.png, cobertura_vacinal_epi_comparativo_anos.csv fora do relatório (specs/exclusoes.md, E7, 2026-09-25): repete 4 anos da série anual
 ### Famílias no CadÚnico com crianças até 72 meses, por renda e arranjo familiar
 - nota: nome no catálogo da equipe: "Famílias no CadÚnico com crianças até 6 anos, por renda e arranjo familiar"; título com "até 72 meses" (0 a 5 anos completos, faixa padrão do projeto) desde 2026-09-29 (specs/2026-09-29_pendencias D9, D18; substitui a decisão C-D2 de specs/2026-09-24_populacao-referencia)
-- fonte: Cadastro Único (extração CTPE)
+- fonte: Cadastro Único (SMAS)
 - visualização: `cadunico_familias_por_arranjo.png`
 - visualização: `cadunico_familias_arranjo_renda.png`
 - mapa: `mapa_percentual_cadunico_familias_uma_adulta_bairro_2026.png`
@@ -488,7 +488,7 @@
 ## 🏠 Moradia
 
 ### Crianças no CadÚnico em domicílios com inadequação habitacional
-- fonte: Cadastro Único (extração CTPE, jul/2026)
+- fonte: Cadastro Único (SMAS, jul/2026)
 - visualização: `cadunico_criancas_inadequacao_componentes.png`
 - mapa: `mapa_cadunico_inadequacao_n_bairro_2026.png`
 - mapa: `mapa_percentual_cadunico_inadequacao_bairro_2026.png`
@@ -497,15 +497,15 @@
 - nota: metodologia da Fundação João Pinheiro (variáveis já classificadas em `silver_cadunico_familias`); "Não informado"/"Não se aplica" fora da base (D7); era pendente até specs/2026-10-06_cadunico_inclusao_moradia
 
 ### Crianças no CadÚnico em domicílios com adensamento habitacional excessivo (mais de 2 pessoas por dormitório)
-- nota: nome no catálogo da equipe: "… (acima de 3 por dormitório)"; o indicador do CTPE usa mais de 2 pessoas por dormitório (limite de densidade da FJP; Analise_cad_unico, spec 2026-10-06_disability-housing §5.3) e o título diz o que o dado mede -- decisão do usuário (2026-10-06): fica mais de 2, também no título (specs/2026-10-06_cadunico_inclusao_moradia D11)
-- fonte: Cadastro Único (extração CTPE, jul/2026)
+- nota: nome no catálogo da equipe: "… (acima de 3 por dormitório)"; o indicador da base municipal usa mais de 2 pessoas por dormitório (limite de densidade da FJP; Analise_cad_unico, spec 2026-10-06_disability-housing §5.3) e o título diz o que o dado mede -- decisão do usuário (2026-10-06): fica mais de 2, também no título (specs/2026-10-06_cadunico_inclusao_moradia D11)
+- fonte: Cadastro Único (SMAS, jul/2026)
 - mapa: `mapa_cadunico_adensamento_n_bairro_2026.png`
 - mapa: `mapa_percentual_cadunico_adensamento_bairro_2026.png`
 - tabela: `tabela_mapa_cadunico_adensamento_bairro_2026.csv`
 - nota: valor do município na tabela de indicadores agregados (item seguinte); era pendente até specs/2026-10-06_cadunico_inclusao_moradia
 
 ### Indicadores agregados de moradia (inadequação, saneamento, melhorias habitacionais)
-- fonte: Cadastro Único (extração CTPE, jul/2026)
+- fonte: Cadastro Único (SMAS, jul/2026)
 - visualização: `cadunico_criancas_deficit_componentes.png`
 - tabela_no_texto: `cadunico_moradia_resumo_0_a_5_2026.csv`
 - tabela: `cadunico_moradia_resumo_0_a_5_2026.csv`

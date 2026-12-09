@@ -107,11 +107,11 @@ def normaliza_renda_cadunico(df, coluna='grupo_renda_pct'):
 _MESES_PTBR = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
 def fonte_cadunico_com_particao(data_particao):
-    """Texto de fonte das saídas CadÚnico com o mês da extração (ex. 'CadÚnico (extração CTPE,
+    """Texto de fonte das saídas CadÚnico com o mês da extração (ex. 'CadÚnico (SMAS,
     jun/2026)') -- a silver só guarda uma partição, então a data é a única pista de quando o
     retrato foi tirado."""
     data = pd.Timestamp(data_particao)
-    return f"CadÚnico (extração CTPE, {_MESES_PTBR[data.month - 1]}/{data.year})"
+    return f"CadÚnico (SMAS, {_MESES_PTBR[data.month - 1]}/{data.year})"
 
 def carrega_cadunico_familias_0_6(engine):
     """Todas as pessoas (de qualquer idade) das famílias com ao menos uma criança do grupo de 0 a 5 anos.

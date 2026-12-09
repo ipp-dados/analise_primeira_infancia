@@ -15,6 +15,7 @@ numpy==2.5.2
 openpyxl==3.1.5              # leitura/escrita de .xlsx pelo pandas
 requests==2.34.2             # Tabnet (Ripsa/MS) e microdados do INEP
 python-dotenv==1.2.2         # credenciais do banco (.env)
+statsmodels==0.15.0          # Holt das projeções do apêndice de prognóstico (primeira_infancia/prognostico.py)
 SQLAlchemy==2.0.51
 psycopg[binary]==3.3.4       # driver postgresql+psycopg do CadÚnico
 

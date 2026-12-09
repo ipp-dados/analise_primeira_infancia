@@ -58,7 +58,8 @@ reimplementing this logic:
    the layer that keeps `graficos`/`mapas`/`impressao` free of import cycles), `graficos` (`serie_temporal`,
    `grafico_barra`, `grafico_barra_agrupado`, `serie_temporal_multipla`), `mapas` (`mapa_coropletico_bairros`,
    `agrega_bairros_por_nivel`), `impressao` (A4 print variant, `GERA_VARIANTE_A4`), `protecao`, `cadunico`
-   (`suprime_celulas_pequenas`), `populacao` (Ripsa), `educacao` (INEP). `__all__` exports every name, underscored
+   (`suprime_celulas_pequenas`), `populacao` (Ripsa), `educacao` (INEP), `prognostico` (Holt/coorte projections 2026-2036 for the PDF's
+   prognosis appendix, `specs/2026-12-09_apendice_prognostico`; needs `statsmodels`). `__all__` exports every name, underscored
    ones included, because the sections use some of them. **All new reusable logic goes into the module of its theme,
    not inline in an analysis section** — sections only call these functions. A new module-level name used by a
    sibling module is imported explicitly (`from .estilo import ...`); keep the graph acyclic (`estilo` at the base).

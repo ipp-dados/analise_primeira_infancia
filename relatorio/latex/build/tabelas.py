@@ -100,6 +100,20 @@ def _agrupa_racas_raras(df):
         df = df.assign(obitos_amarela_indigena=df["obitos_amarela"] + df["obitos_indigena"])
     return df
 AJUSTES = {
+    # --- apêndice de prognóstico (specs/2026-12-09_apendice_prognostico; tabelas no corpo do apêndice)
+    "prognostico_validacao.csv": {"titulo": "Erros das projeções na janela de teste (treino até 2020, teste 2021-2025)",
+        "sem_ordenar": True},
+    "prognostico_populacao_nascimentos_anos.csv": {"titulo": "População de 0 a 5 anos e nascidos vivos, observados e projetados, anos selecionados",
+        "sem_ordenar": True, "nota": "até 2025, valores observados; de 2028 em diante, projeções. Nascidos vivos começam em 2006."},
+    "prognostico_matriculas_perdidas.csv": {"titulo": "Diferença entre matrículas esperadas e observadas, por faixa de idade, 2020-2022",
+        "sem_ordenar": True, "nota": "lacuna = esperado menos observado; valor negativo, observado acima do esperado."},
+    "prognostico_matriculas_rede.csv": {"titulo": "Matrículas de crianças de 0 a 5 anos por rede, 2019-2022", "sem_ordenar": True},
+    "prognostico_metas_matriculas.csv": {"titulo": "Matrículas de referência, para as metas e adicionais, anos selecionados, 2026-2036",
+        "sem_ordenar": True},
+    "prognostico_obitos_0_a_5.csv": {"titulo": "Óbitos de crianças de 0 a 5 anos, observados e em cenário, anos selecionados",
+        "sem_ordenar": True},
+    "prognostico_moradia_cenarios.csv": {"titulo": "Crianças de 0 a 5 anos com inadequação de infraestrutura no domicílio, cenários, 2026-2036",
+        "sem_ordenar": True},
     # --- Prioridade
     "censo_0_a_4_anos_por_ano.csv": {"titulo": "População de 0 a 4 anos, por sexo, Censos Demográficos",
         "colunas": ["ano", "0 a 4 anos", "Sexo feminino, 0 a 4 anos", "Sexo masculino, 0 a 4 anos", "Total", "Percentual 0 a 4 anos"],

@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from .estilo import (_COR_FONTE_RODAPE, _COR_SERIE_APAGADA, _FONTE_TITULO, _LIMIAR_DESTAQUE_SERIES, _N_SERIES_DESTACADAS, _NOTA_EIXO_CORTADO,
                      _PALETA_CATEGORICA, _marca_corte_eixo_y)
-from .impressao import _a4_barras, _a4_barras_agrupadas, _a4_serie_unica, _a4_series
+from .impressao import _a4_barras, _a4_barras_agrupadas, _a4_observado_projetado, _a4_serie_unica, _a4_series
 
 __all__ = [
     '_rodape_fonte',
@@ -19,6 +19,7 @@ __all__ = [
     'grafico_barra',
     'grafico_barra_agrupado',
     'serie_temporal_multipla',
+    'serie_observada_projetada',
 ]
 
 
@@ -126,4 +127,33 @@ def serie_temporal_multipla(df,tempo,colunas,titulo,nome_arquivo,ylabel='Valor',
     _a4_series(df, tempo, colunas, titulo, nome_arquivo=nome_arquivo, ylabel=ylabel, fonte_dados=fonte_dados,
                linhas_referencia=linhas_referencia)
     # plt.savefig(f"visualizacoes/{nome_arquivo}.svg")  # descomente para exportar também em SVG
+    plt.show()
+
+
+def serie_observada_projetada(df, tempo, series, titulo, nome_arquivo, ylabel, fonte_dados, ano_base, rotulo_marco='projeção', formato='png'):
+    """Série observada (linha cheia) e projetada (tracejada, mesma cor), ligadas no `ano_base` -- apêndice de
+    prognóstico (specs/2026-12-09_apendice_prognostico). `series`: {rótulo: (coluna observada, coluna projetada)};
+    a coluna projetada traz também o valor do `ano_base`, para as linhas se encontrarem. Base zero (P1)."""
+    plt.figure(figsize=(12, 6))
+    for i, (rotulo, (col_obs, col_proj)) in enumerate(series.items()):
+        cor = _PALETA_CATEGORICA[i % len(_PALETA_CATEGORICA)]
+        if col_obs:
+            s = df[[tempo, col_obs]].dropna()
+            plt.plot(s[tempo], s[col_obs], color=cor, marker='o', ms=3.5, lw=2, label=rotulo)
+        if col_proj:
+            s = df[[tempo, col_proj]].dropna()
+            plt.plot(s[tempo], s[col_proj], color=cor, ls='--', lw=2, label=f'{rotulo} ({rotulo_marco})' if col_obs else rotulo)
+    plt.axvline(ano_base, color='#6b6b6b', ls=':', lw=1)
+    plt.ylim(bottom=0)
+    plt.gca().xaxis.set_major_locator(plt.MaxNLocator(integer=True))
+    plt.xlabel(tempo, fontsize=12)
+    plt.ylabel(ylabel, fontsize=12)
+    plt.title(titulo, fontsize=15, fontfamily=_FONTE_TITULO, fontweight='bold', pad=12)
+    plt.legend(fontsize=9)
+    plt.grid(True, alpha=0.3)
+    _rodape_fonte(fonte_dados)
+    plt.tight_layout()
+    plt.savefig(f"visualizacoes/{nome_arquivo}.{formato}", dpi=200, bbox_inches='tight')
+    _a4_observado_projetado(df, tempo, series, titulo, nome_arquivo=nome_arquivo, ylabel=ylabel,
+                            fonte_dados=fonte_dados, ano_base=ano_base, rotulo_marco=rotulo_marco)
     plt.show()
