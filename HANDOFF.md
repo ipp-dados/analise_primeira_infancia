@@ -23,6 +23,17 @@ handoff_pipeline_cadunico.md`, cópia **não commitada** em `../Analise_cad_unic
 (branch `planning` daquele repositório tem notas do usuário não commitadas — commit lá só com OK). Pergunta também se
 a partição de julho ainda pode ser reproduzida.
 
+## Atualização (fim de 2026-12-09)
+
+- Revisão geral do texto feita a partir das anotações do usuário (validation V11-V17); prognóstico virou **Apêndice A**,
+  com caixa de destaque na Introdução e menção no Resumo; sumário corrigido.
+- **PDF final pronto, NÃO publicado** (usuário: "Not yet", vai revisar): `pdf_em_desenvolvimento: false`, capa de
+  dezembro de 2026, `relatorio/analise_primeira_infancia.pdf` gerado por `--publicar` (186 p.). Branch em `6c2f0ac`.
+  Para publicar, com OK: merge na `staging_main` → `main` (o `website/` é idêntico nas duas: o site não muda) →
+  `python relatorio/latex/build/publica_release.py v1.0.0 --confirmar` (exige estar na `main`, árvore limpa).
+- Botão do PDF no site (`link_pdf_no_site`) fica para a rodada do site (`handoff_site.md`, que também lista o erro de
+  rótulo do gráfico de mortalidade < 5 anos e a conferência da correção do CadÚnico: nada publicado muda).
+
 ## Próximos passos
 
 1. OK do usuário → merge em `staging_main`; tag `rodada/revisao_parecerista` (rodada A, falta desde 2026-12-08).
