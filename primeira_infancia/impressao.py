@@ -63,6 +63,7 @@ __all__ = [
     '_a4_serie_unica',
     '_espaca_rotulos',
     '_a4_series',
+    '_a4_observado_projetado',
     '_a4_pequenos_multiplos',
     '_a4_barras',
     '_a4_barras_agrupadas',
@@ -376,6 +377,54 @@ def _a4_pequenos_multiplos(df, tempo, itens, titulo, nome_arquivo, ylabel, fonte
 
 # ------------------------------------------------------------------ barras
 @_a4_seguro
+@_a4_seguro
+def _a4_observado_projetado(df, tempo, series, titulo, nome_arquivo, ylabel, fonte_dados, ano_base, rotulo_marco='projeção'):
+    """Observado em linha cheia e projeção tracejada da mesma cor, ligadas no `ano_base` (apêndice de prognóstico,
+    specs/2026-12-09_apendice_prognostico). `series`: {rótulo: (coluna observada, coluna projetada)}."""
+    d = df.sort_values(tempo)
+    x = d[tempo].astype(float)
+    todos = pd.concat([d[c] for par in series.values() for c in par if c]).astype(float)
+    dec = _decimais_a4(todos)
+    fig, ax = plt.subplots(figsize=(_LARGURA_A4, 6.8 * _CM))
+    topo = todos.max() * 1.15 if todos.max() > 0 else 1
+    ax.set_ylim(0, topo)
+    ax.axvline(ano_base, color=_TINTA3, lw=0.6, ls=':', zorder=0)
+    ax.annotate(rotulo_marco, xy=(ano_base, topo), xytext=(3, -2), textcoords='offset points', fontsize=6.8,
+                color=_TINTA2, va='top')
+    finais = []
+    for i, (rotulo, (col_obs, col_proj)) in enumerate(series.items()):
+        cor = _PALETA_IMPRESSAO[i % len(_PALETA_IMPRESSAO)]
+        if col_obs:
+            s = d[[tempo, col_obs]].dropna()
+            ax.plot(s[tempo].astype(float), s[col_obs].astype(float), color=cor, label=rotulo)
+            primeiro = s.iloc[0]
+            _ponto_a4(ax, float(primeiro[tempo]), float(primeiro[col_obs]), cor, _num_a4(float(primeiro[col_obs]), dec),
+                      dy=6, va='bottom')
+        if col_proj:
+            s = d[[tempo, col_proj]].dropna()
+            ax.plot(s[tempo].astype(float), s[col_proj].astype(float), color=cor, ls=(0, (4, 2)),
+                    label=None if col_obs else rotulo)
+            if len(s):
+                finais.append((rotulo, cor, float(s[tempo].iloc[-1]), float(s[col_proj].iloc[-1])))
+    ys = _espaca_rotulos([f[3] for f in finais], separacao=topo * 0.075)
+    rotulos_fim = [f'{_num_a4(f[3], dec)} em {int(f[2])}' for f in finais]
+    _eixo_x_anos_a4(ax, x, rotulo_extra=min(0.04 + max((len(r) for r in rotulos_fim), default=10) * 0.008, 0.25))
+    folga = (x.max() - x.min()) * 0.02
+    for (rotulo, cor, xf, yf), yr, texto_fim in zip(finais, ys, rotulos_fim):
+        ax.plot([xf], [yf], 'o', ms=3.6, color=cor, mec='white', mew=0.9, zorder=5)
+        seta = dict(arrowstyle='-', color=_TINTA3, lw=0.4, shrinkA=0, shrinkB=2) if abs(yr - yf) > topo * 0.01 else None
+        ax.annotate(texto_fim, xy=(xf, yf), xytext=(xf + folga, yr), textcoords='data', ha='left', va='center',
+                    fontsize=7, color=_TINTA, fontweight='semibold', annotation_clip=False, arrowprops=seta)
+    ax.yaxis.set_major_formatter(_FuncFormatter(lambda v, _: _num_a4(v, 0 if topo >= 10 else 1)))
+    _rotulo_y_a4(ax, ylabel)
+    alcas, rotulos_leg = ax.get_legend_handles_labels()
+    if any(obs for obs, _ in series.values()):
+        alcas.append(plt.Line2D([], [], color=_TINTA3, ls=(0, (4, 2)), lw=1.4))
+        rotulos_leg.append(f'{rotulo_marco[:1].upper()}{rotulo_marco[1:]} (tracejado)')
+    ax.legend(alcas, rotulos_leg, loc='upper left', bbox_to_anchor=(0, -0.12), ncol=min(len(alcas), 4),
+              handlelength=2.2, columnspacing=1.4)
+    _salva_a4(fig, nome_arquivo, 'grafico', titulo, fonte_dados, ylabel)
+
 def _a4_barras(df, categoria, valor, titulo, nome_arquivo, fonte_dados):
     d = df[[categoria, valor]].copy()
     d = d[~d[categoria].map(_eh_total_a4)]

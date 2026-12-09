@@ -21,8 +21,13 @@ Organização em duas partes:
   anotado, só no PDF; tabela de mudanças e réplicas na spec. Feita na branch `spec/revisao_parecerista`; falta
   compilar o PDF (V3) e mesclar — na rodada B. Passa para B: fonte "extração CTPE" → SMAS nas figuras e no site, frase
   "estimar" → "projetar" no texto do site.
-- **B — Capítulo de conclusão** (2026-12-09): capítulo final novo no relatório, pipeline completo e conferência final
-  do relatório e do site; junto, os títulos PNG "0 a 5 anos" (abaixo) e o que a rodada A deixou para o site/pipeline.
+- **B — Apêndice de prognóstico e revisão geral** (2026-12-09, `specs/2026-12-09_apendice_prognostico`, branch
+  `spec/apendice_prognostico`): apêndice "Prognóstico 2026-2036" no PDF (seção 🔮 do `analise.py`, módulo
+  `primeira_infancia/prognostico.py`), conferência dos cálculos das planilhas da equipe (metas corrigidas por coorte,
+  moradia e deficiência com o CadÚnico de julho), revisão de dados e texto, fonte "CTPE" → SMAS no crosswalk e no
+  código, pipeline sem a seção CadÚnico (a silver já está em 2026-10-09). Site: só o handoff (`handoff_site.md`).
+  **Urgente, com a equipe do ETL do CadÚnico:** o dado pontual de deficiência de ago/2026 conta crianças em famílias
+  com pessoa com deficiência (`handoff_pipeline_cadunico.md`, cópia em `etl_cadunico/handoffs/`).
 - **C — Ampliar a seção 1.4 "Notas sobre o projeto e metodologia"**: as notas metodológicas dos tratamentos foram
   feitas junto com A (2026-12-08, spec §5); falta, depois de B, a metodologia do capítulo de conclusão.
 

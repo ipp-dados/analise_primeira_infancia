@@ -335,6 +335,34 @@ def capitulos(estrutura, info_por_arquivo, so_eixo=None):
     return "\n\n".join(tex) + "\n", apends
 
 
+# apêndice de prognóstico (specs/2026-12-09_apendice_prognostico): texto editado à mão em capitulos/, tabelas geradas
+# dos CSV `prognostico_*` do analise.py (seção 🔮) em gerado/tabelas_corpo/, conferidas por confere_capitulos()
+APENDICE_PROGNOSTICO = LATEX / "capitulos" / "apendice_prognostico.tex"
+_ELAB = "Elaboração IPP com dados de "
+PROGNOSTICO_TABELAS = {
+    "prognostico_validacao.csv": _ELAB + r"\citeonline{ms_ripsa_populacao}; \citeonline{sms_rio_sinasc}.",
+    "prognostico_populacao_nascimentos_anos.csv": _ELAB + r"\citeonline{ms_ripsa_populacao}; \citeonline{sms_rio_sinasc}.",
+    "prognostico_matriculas_perdidas.csv": _ELAB + r"\citeonline{inep_censo_escolar}; \citeonline{ms_ripsa_populacao}.",
+    "prognostico_matriculas_rede.csv": _ELAB + r"\citeonline{inep_censo_escolar}.",
+    "prognostico_metas_matriculas.csv": _ELAB + r"\citeonline{inep_censo_escolar}; \citeonline{ms_ripsa_populacao}; "
+                                        r"\citeonline{sms_rio_sinasc}.",
+    "prognostico_obitos_0_a_5.csv": _ELAB + r"\citeonline{ses_rj_sim}.",
+    "prognostico_moradia_cenarios.csv": _ELAB + r"\citeonline{mds_cadunico}.",
+}
+
+
+def tabelas_prognostico():
+    for nome, fonte in PROGNOSTICO_TABELAS.items():
+        caminho = RAIZ / "tabelas_finais" / nome
+        if not caminho.exists():
+            raise SystemExit(f"{caminho.relative_to(RAIZ)} não existe: rode a seção 🔮 Prognóstico do analise.py")
+        destino = GERADO / "tabelas_corpo" / f"{Path(nome).stem}.tex"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text("% Gerado por gera_latex.py -- não editar à mão.\n"
+                           + tabelas.tabela_latex(caminho, "", fonte, f"tab:{rotulo_label(Path(nome).stem)}", no_corpo=True),
+                           encoding="utf-8")
+
+
 def apendices(apends, info_por_arquivo):
     tex = [r"\begin{apendicesenv}", r"\partapendices"]
     for titulo_ap, rotulo, tabs in apends:
@@ -359,6 +387,8 @@ def apendices(apends, info_por_arquivo):
                 rf"\item \texttt{{{esc(n).replace(chr(92) + '_', chr(92) + '_' + chr(92) + 'allowbreak{}')}}} --- "
                 rf"{esc(s)} ({tabelas.num(l, 0)} linhas)" for n, s, l in digitais)
                 + r"\end{itemize}")
+    if APENDICE_PROGNOSTICO.exists():   # specs/2026-12-09_apendice_prognostico: texto à mão, último apêndice
+        tex.append(r"\input{capitulos/apendice_prognostico}")
     tex.append(r"\end{apendicesenv}")
     return "\n\n".join(tex) + "\n"
 
@@ -509,6 +539,8 @@ def main():
     if args.eixo is not None:   # só os apêndices da parte gerada (0 = Introdução, N = eixo N)
         alvo = "ap:introducao" if args.eixo == 0 else f"ap:eixo-{args.eixo}"
         apends = [a if a[1] == alvo else (a[0], a[1], []) for a in apends]
+    if APENDICE_PROGNOSTICO.exists():
+        tabelas_prognostico()
     (GERADO / "apendices.tex").write_text("% Gerado por gera_latex.py -- não editar à mão.\n" + apendices(apends, info),
                                            encoding="utf-8")
     # entradas `so_site = {sim}` (fonte de dado pontual, D7) ficam fora da lista Fontes do PDF

@@ -1,41 +1,32 @@
-# Handoff — 2026-12-08 → rodada B (2026-12-09)
+# Handoff — 2026-12-09, rodada B (apêndice de prognóstico e revisão geral)
 
 ## Estado
 
-- `staging_main` em `4ff4fca`, igual ao `origin`; árvore limpa. `main` **não** recebeu nada desde 2026-11-10: o site
-  publicado é o anterior. `main` só recebe merge de `staging_main` com OK explícito do usuário (constituição §7).
-- **A — revisão da parecerista (SMAS): feita e mesclada** em `staging_main` (`specs/2026-12-08_revisao_parecerista`;
-  resumo em `alteracoes_revisao_parecerista_2026-12-08.txt`). 8 comentários aplicados só no PDF, com réplicas;
-  seção 1.4 "Notas sobre o projeto e metodologia" ampliada (~760 palavras); "Como ler" coerente com a agregação de
-  bairros pequenos. Branch `spec/revisao_parecerista` mantida (falta a tag `rodada/revisao_parecerista`).
-- **O PDF ainda não foi compilado com essas mudanças** (V3/T4 da rodada A). A máquina Linux não tem `tabelas_finais/`,
-  `visualizacoes/a4/`, `mapas/a4/`, pandas nem XeTeX (TeX Live 2026 em `~/texlive` sem o binário `xelatex`; abnTeX2
-  instalado). Rodar na máquina de desenvolvimento (conda `analises_env` + `.env`) ou instalar XeTeX e um ambiente
-  Python aqui.
+- Branch `spec/apendice_prognostico` (a partir de `staging_main` em `cdb2ec6`), **não mesclada**: merge em
+  `staging_main` só com OK do usuário; `main` não recebe nada desde 2026-11-10. Spec, decisões D1-D7, conferência das
+  planilhas e validação em `specs/2026-12-09_apendice_prognostico/`.
+- **Feito:** apêndice "Prognóstico da primeira infância, 2026-2036" no PDF (Apêndice I, p. 178-193); seção 🔮 no
+  `analise.py` e módulo `primeira_infancia/prognostico.py` (`statsmodels` novo em `requirements.txt`); revisão de dados
+  (todos os números dos capítulos batem com `tabelas_finais/`) e de texto; fonte "CTPE" → SMAS no crosswalk e no código;
+  "Maria Beatriz Norbert" no expediente; PDF compilado e conferido (pendência V3/T4 da rodada A resolvida).
+- **Pipeline:** `analise.py` rodou inteiro **sem a seção CadÚnico** — as 101 tabelas anteriores ficaram idênticas.
+  A silver do CadÚnico já está na partição **2026-10-09**: não rodar a seção CadÚnico enquanto o relatório for de
+  julho (regra do usuário: "usamos o recorte atual, de julho").
+- Fontes do apêndice fora do git, na raiz: `apendice_prognóstico.docx` e `tabelas_apendice.zip` (planilhas). Não
+  versionar; o único dado novo (óbitos SES-RJ) está em `dados_locais/mortalidade/obitos_0_a_5_ses_rj_2006_2025.csv`.
 
-## Plano do usuário (ordem)
+## Urgente (equipe do ETL do CadÚnico)
 
-1. **B (2026-12-09)** — numa rodada nova (`specs/2026-12-09_<nome>/`, branch `spec/<nome>`):
-   - capítulo de conclusão novo no relatório (`relatorio/latex/capitulos/`, junto de `08_consideracoes_finais.tex`);
-   - pipeline completo (`analise.py`, com `GERA_VARIANTE_A4`), depois `gera_latex.py` e o site (`build_site.py`);
-   - conferência final do PDF e do site;
-   - pendências que vieram de A:
-     - fonte "CadÚnico (extração CTPE)" → SMAS nas figuras e no site (`analise.py:476`,
-       `primeira_infancia/cadunico.py:114`, notas `analise.py:1016,1151`). **Regra: CTPE é o banco local, nunca a
-       fonte citada**;
-     - "estimar" → "projetar" na frase da Ripsa no texto do site (`analise.py:427` / `relatorio/textos_curados.json`);
-     - títulos novos das seções 2.7/2.8 no site (vêm de `specs/estrutura_eixos.md`): conferir id/deep link;
-     - compilar o PDF e conferir a tabela de `specs/2026-12-08_revisao_parecerista/specification.md` §3 no PDF novo
-       (sem "CTPE", "Cadúnico", "CADÚNICO:", "Vigilância Sanitária", "Mortalidade infantil por causas evitáveis");
-       conferir que a 1.4 ficou em ~2 páginas; marcar T4/V3/V5/V6 e criar a tag `rodada/revisao_parecerista`;
-   - item 2 da lista de 2026-12-08: títulos das figuras PNG ainda com "0 a 5 anos" (D10 de
-     `specs/2026-10-06_cadunico_inclusao_moradia`) — entra no mesmo pipeline.
-2. **C (depois de B)** — seção 1.4: acrescentar a metodologia do capítulo de conclusão.
-3. **Depois** — item 1 (pedido ao GitHub Support, avisar a equipe para reclonar, apagar o backup), item 3 (ROADMAP §3:
-   Ripsa por bairro + filtro de cadastros do CadÚnico), item 4 (alertas de texto que dependem da equipe).
+O dado pontual de deficiência de ago/2026 (25.995 crianças de 0 a 6) conta **crianças em famílias com pessoa com
+deficiência**, não crianças com deficiência (teste no banco, V9). Handoff: `specs/2026-12-09_apendice_prognostico/
+handoff_pipeline_cadunico.md`, cópia **não commitada** em `../Analise_cad_unico/handoffs/2026-12-09_primeira_infancia_deficiencia_urgente.md`
+(branch `planning` daquele repositório tem notas do usuário não commitadas — commit lá só com OK). Pergunta também se
+a partição de julho ainda pode ser reproduzida.
 
-## A conferir
+## Próximos passos
 
-- Nome exato da classificação de evitabilidade usada pelo Tabnet/TabWin da SMS-Rio (a 1.4 não cita a lista por nome).
-- Caixas abertas de rodadas antigas (`2026-09-29_demo`, `nova_estrutura` T6.3, `pendencias` T9.3, `apresentacao`
-  T5.2): já resolvidas ou obsoletas (tags `rodada/*` existem); só falta marcar.
+1. OK do usuário → merge em `staging_main`; tag `rodada/revisao_parecerista` (rodada A, falta desde 2026-12-08).
+2. Site: `specs/2026-12-09_apendice_prognostico/handoff_site.md` (fontes SMAS, "projetar", títulos 2.7/2.8).
+3. C — seção 1.4: acrescentar a metodologia do apêndice de prognóstico (resumo; o detalhe está no próprio apêndice).
+4. PDF final v1.0.0 depois da revisão do usuário (`publicacao.json`, `--publicar`, Release).
+5. A conferir pela equipe: URL e data de acesso da série de óbitos da SES-RJ (`fontes.bib`, campo `conferir`).

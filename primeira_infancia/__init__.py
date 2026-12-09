@@ -13,6 +13,7 @@ from .protecao import *  # noqa: F401,F403
 from .cadunico import *  # noqa: F401,F403
 from .populacao import *  # noqa: F401,F403
 from .educacao import *  # noqa: F401,F403
-from . import conexao, limpeza, estilo, impressao, graficos, mapas, protecao, cadunico, populacao, educacao  # noqa: E402
+from .prognostico import *  # noqa: F401,F403
+from . import conexao, limpeza, estilo, impressao, graficos, mapas, protecao, cadunico, populacao, educacao, prognostico  # noqa: E402
 
-__all__ = [n for m in (conexao, limpeza, estilo, impressao, graficos, mapas, protecao, cadunico, populacao, educacao) for n in m.__all__]
+__all__ = [n for m in (conexao, limpeza, estilo, impressao, graficos, mapas, protecao, cadunico, populacao, educacao, prognostico) for n in m.__all__]
