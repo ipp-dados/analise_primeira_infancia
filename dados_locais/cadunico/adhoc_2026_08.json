@@ -20,6 +20,7 @@
   "notas_qualidade": {
     "A1": "Fossa séptica, pessoas: '17..149' na planilha, lido como 17.149.",
     "A2": "Aba 'RJ - ESCOAMENTO_FOSSA RUDIMENTA' é cópia da de fossa séptica (mesmo filtro e valores): descartada.",
-    "A3": "Cisterna: 1.323 famílias com 0 crianças nas duas faixas, improvável: crianças publicadas como não informado."
+    "A3": "Cisterna: 1.323 famílias com 0 crianças nas duas faixas, improvável: crianças publicadas como não informado.",
+    "A4": "Deficiência (confirmado em 2026-12-09 com a equipe do ETL do CadÚnico, specs/2026-12-09_apendice_prognostico): as colunas criancas_deficiencia_* e pessoas_com_deficiencia_total contam CRIANÇAS/PESSOAS EM FAMÍLIAS COM ALGUMA PESSOA COM DEFICIÊNCIA (familia_com_pessoa_com_deficiencia), e não crianças com deficiência (tem_deficiencia). Nunca comparar com os 7.919 de julho (crianças com deficiência). O BPC por criança desta extração não tem explicação no banco: não usar."
   }
 }

@@ -116,6 +116,10 @@
 % listas e sumário: páginas de 3 dígitos cabem na coluna do número, sem invadir a margem direita
 \setpnumwidth{2.2em}
 \setrmarg{3.2em}
+% sumário: títulos longos em bandeira (sem esticar espaços nem hifenizar) e sem os \paragraph da seção 1.4
+\renewcommand*{\@tocrmarg}{3.2em plus 1fil}
+\AtBeginDocument{\addtocontents{toc}{\protect\hyphenpenalty=10000\protect\exhyphenpenalty=10000}}
+\settocdepth{subsubsection}
 \setfloatlocations{mapa}{htbp}
 \counterwithout{table}{chapter}
 % \paragraph{} é título corrido, sem número (antes saía "1.4.0.0.6")
@@ -146,6 +150,8 @@
   before upper={\caixa@cab{ippnavy}{flag}{Síntese do eixo \textperiodcentered{} #1}}}
 \newtcolorbox{pendente}{relcaixa, colback=avisosuave, borderline west={2.5pt}{0pt}{aviso},
   before upper={\caixa@cab{aviso}{construction}{Indicador em desenvolvimento}}}
+\newtcolorbox{destaque}[1]{relcaixa, colback=acentosuave, borderline west={2.5pt}{0pt}{acento},
+  before upper={\caixa@cab{acento}{calendar}{#1}}}
 \newtcolorbox{caixanota}{relcaixa, colback=superficie2, borderline west={2.5pt}{0pt}{tinta3},
   before upper={\caixa@cab{tinta3}{info}{Nota}}}
 

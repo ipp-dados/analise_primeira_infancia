@@ -13,6 +13,7 @@ handoff). Publicado hoje: `main` em `87dd489`, `website/index.html` gerado em 20
 | S3 | Títulos das seções 2.7/2.8 vindos da rodada A ("Mortalidade na primeira infância por causas evitáveis…") | `specs/estrutura_eixos.md` | títulos, sumário lateral e **âncoras** (`slug_site`): conferir se algum link interno ou deep link antigo (`#…causas-evitaveis…`) quebrou; se quebrou, manter o id antigo como alias |
 | S4 | Saídas do `analise.py` regeneradas **sem** a seção CadÚnico (D6) | `tabelas_finais/` | ver `validation.md` V6: só mudam as tabelas listadas ali; as do CadÚnico continuam as de julho (partição 2026-07-10) |
 | S4b | **Erro de rótulo:** o gráfico "Taxa de mortalidade por causas evitáveis (< 5 anos)" usa os óbitos por **todas as causas** (856 em 2025; os evitáveis são 557, taxa 9,5 por mil). No PDF, a legenda e o texto foram corrigidos (revisão geral, 2026-12-09) | `specs/estrutura_eixos.md` (título do bloco `taxa_mortalidade_evitaveis_menores_5_ano`), `analise.py` (título da figura) | título e texto do bloco no eixo Prioridade |
+| S4c | Revisão geral do texto do PDF (citação de cada figura, aberturas, conectivos, nota do IBGE de 2024, parágrafos repetidos removidos) | só `relatorio/latex/capitulos/` — o texto do site está em `relatorio/textos_curados.json`, **não** foi alterado | nenhum automático. Os mesmos problemas existem no site: o parágrafo repetido de "Crianças até 4 anos (percentual)" (aparece 2 vezes em `index.html`) e a frase do IBGE "alterou em 2024 sua metodologia para utilizar estimativas do Ripsa/MS" (sem respaldo; ver o novo texto em `00_introducao.tex`, fonte `ibge_projecoes_2024`). Levar ao site numa rodada própria |
 | S5 | Equipe: "Maria Beatriz Norbert" | só PDF (o site não lista a equipe) | nenhum; conferir se algum texto do site cita a equipe |
 
 ## 2. O que fica fora do site (decisão desta rodada)
@@ -22,8 +23,30 @@ handoff). Publicado hoje: `main` em `87dd489`, `website/index.html` gerado em 20
   precisaria de um tipo de gráfico "observado + projeção tracejada" em `js/charts.js` (hoje não existe) e de entradas
   no crosswalk fora dos eixos.
 - **CadÚnico**: nenhum dado novo. A silver já está na partição 2026-10-09; **não rodar** a seção CadÚnico do
-  `analise.py` para regerar o site (rodaria com outubro). Pendência com a equipe do ETL:
-  `handoff_pipeline_cadunico.md` (diferença de deficiência agosto × julho).
+  `analise.py` para regerar o site (rodaria com outubro).
+
+## 2a. Correção do CadÚnico (deficiência) — conferida em 2026-12-09: **nada muda no site nem no PDF**
+
+A equipe do ETL (`etl_cadunico`, merge `7db0dc4` em `staging_main`, resposta em
+`handoffs/2026-12-09_resposta_primeira_infancia_deficiencia.md`) confirmou que o dado pontual de ago/2026 contava
+**crianças em famílias com pessoa com deficiência**, e não crianças com deficiência. O usuário trata o número de
+agosto como erro antigo; a questão está fechada pela evidência dos dados. Conferência:
+
+- A correção deles só acrescenta um registro (log) na silver e corrige a documentação; nenhuma tabela nem contrato da
+  Gold mudou. A silver que o `analise.py` lê não mudou de conceito.
+- Tudo o que o relatório e o site publicam sobre deficiência usa `tem_deficiencia` (a própria criança: 7.919 de 0 a 5
+  anos em julho) — `primeira_infancia/cadunico.py`, `analise.py` (mapa por bairro). Conceito certo, número inalterado.
+- As 4 tabelas do dado pontual (`tabelas_finais/cadunico_adhoc_*_2026_08.csv`) não estão em nenhum item do crosswalk
+  (`- dado_pontual:` sem uso) e o site tem `data-dado-pontual` = 0; o PDF nunca as inclui. Nada publicado as usa.
+- Marcado o conceito no manifesto `dados_locais/cadunico/adhoc_2026_08.json` (nota `A4`) e em
+  `docs/especificacao_projeto.md`, para ninguém reusar o dado de agosto como "crianças com deficiência".
+
+Para a próxima atualização do CadÚnico no site (outra rodada): a Gold muda para a partição de origem 2026-11-13 só
+depois de uma execução aprovada pelo usuário (não antes de 2026-12-10). Ler a **Gold** (`ctpe.gold_cadunico_indicadores`,
+recorte `criancas_0_6`, dimensões `tem_deficiencia` e `familia_com_pessoa_com_deficiencia` × faixa/idade), que já vem
+com supressão, em vez de consultas à silver; nomear sempre o conceito ("crianças com deficiência" × "crianças em
+famílias com pessoa com deficiência") e nunca compará-los. Julho pode ser regerado pela equipe do ETL, se preciso
+(pedido por nota em `Analise_cad_unico/handoffs/`; não fazer push em branches daquele repositório).
 
 ## 3. Passo a passo
 

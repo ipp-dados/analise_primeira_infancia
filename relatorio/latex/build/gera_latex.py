@@ -365,6 +365,8 @@ def tabelas_prognostico():
 
 def apendices(apends, info_por_arquivo):
     tex = [r"\begin{apendicesenv}", r"\partapendices"]
+    if APENDICE_PROGNOSTICO.exists():   # specs/2026-12-09_apendice_prognostico: texto à mão, PRIMEIRO apêndice (destaque, pedido do usuário)
+        tex.append(r"\input{capitulos/apendice_prognostico}")
     for titulo_ap, rotulo, tabs in apends:
         tex.append(rf"\chapter{{{esc(titulo_ap)}}}\label{{{rotulo}}}")
         if not tabs:
@@ -387,8 +389,6 @@ def apendices(apends, info_por_arquivo):
                 rf"\item \texttt{{{esc(n).replace(chr(92) + '_', chr(92) + '_' + chr(92) + 'allowbreak{}')}}} --- "
                 rf"{esc(s)} ({tabelas.num(l, 0)} linhas)" for n, s, l in digitais)
                 + r"\end{itemize}")
-    if APENDICE_PROGNOSTICO.exists():   # specs/2026-12-09_apendice_prognostico: texto à mão, último apêndice
-        tex.append(r"\input{capitulos/apendice_prognostico}")
     tex.append(r"\end{apendicesenv}")
     return "\n\n".join(tex) + "\n"
 
