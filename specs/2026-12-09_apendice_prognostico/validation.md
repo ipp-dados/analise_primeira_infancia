@@ -15,3 +15,15 @@
 
 Dependências: `statsmodels==0.15.0` acrescentado a `requirements.txt` e instalado no `analises_env`; `svgelements` e
 `pymupdf` (já listados) instalados no `analises_env`, que não os tinha.
+
+## Revisão geral do texto (2026-12-09, a pedido do usuário, a partir das anotações do PDF)
+
+| # | Verificação | Resultado |
+|---|---|---|
+| V11 | 23 anotações do usuário (p. 20-36) | Aplicadas: parágrafos e mapa repetidos da Introdução removidos; parágrafo novo em "Os eixos da política"; parágrafo que repetia o Resumo removido de 1.4; frase do site cortada de "Como ler"; nota do IBGE (revisão 2024 das projeções) com fonte nova `ibge_projecoes_2024`; "Proteção de dados" conferida com `agrega_bairros_pequenos` |
+| V12 | Toda figura/tabela citada no texto na primeira menção | OK — 120 rótulos sem citação antes, 0 depois (`audita_texto.py`) |
+| V13 | Repetição de aberturas e frases-padrão | "A série histórica permite" 0 e "serve de base para" 0 no PDF; nenhuma abertura de 3 palavras repetida mais de 2 vezes |
+| V14 | Números | `confere_numeros.py`: capítulos 00-08 sem número novo sem correspondência (os 2 do cap. 3 são os já explicados em V3) |
+| V15 | Erro de dado achado | O gráfico "Taxa de mortalidade por causas evitáveis (< 5 anos)" usa óbitos por todas as causas; legenda e texto corrigidos no PDF; site e `analise.py` no handoff do site (S4b) |
+| V16 | Numeração `\paragraph` ("1.4.0.0.6") | Corrigida em `estilo.sty` (`\setsecnumdepth{subsubsection}`) |
+| V17 | PDF | 186 páginas, 0 indefinidos, 0 figuras sem variante A4 |

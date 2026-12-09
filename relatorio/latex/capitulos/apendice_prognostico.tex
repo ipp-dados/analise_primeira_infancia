@@ -47,7 +47,7 @@ Para validar, cada método foi ajustado só com os dados até 2020 e comparado c
 
 \input{gerado/tabelas_corpo/prognostico_validacao}
 
-Nos nascimentos, o Holt errou muito menos que uma tendência linear: MAE de 2.344 contra 17.925. Na população, os dois caminhos tiveram erro parecido (MAPE de 3,8\% e 3,5\%). Há, porém, uma diferença importante. No ajuste direto da série de população, o método de Holt deu peso praticamente total ao último ano. Na prática, ele prolonga até 2036 a queda observada entre 2024 e 2025, de 14.464 crianças por ano. Já a coorte depende dos nascimentos projetados, que caem mais devagar. Por isso a coorte foi adotada como projeção principal, e o Holt direto fica como limite inferior.
+A Tabela~\ref{tab:prognostico-validacao} traz os resultados. Nos nascimentos, o Holt errou muito menos que uma tendência linear: MAE de 2.344 contra 17.925. Na população, os dois caminhos tiveram erro parecido (MAPE de 3,8\% e 3,5\%). Há, porém, uma diferença importante. No ajuste direto da série de população, o método de Holt deu peso praticamente total ao último ano. Na prática, ele prolonga até 2036 a queda observada entre 2024 e 2025, de 14.464 crianças por ano. Já a coorte depende dos nascimentos projetados, que caem mais devagar. Por isso a coorte foi adotada como projeção principal, e o Holt direto fica como limite inferior.
 
 \figura{grafico}{../../visualizacoes/a4/prognostico_populacao_0_a_5.pdf}{População de 0 a 5 anos, observada (2000-2025) e projetada (2026-2036)}{Elaboração IPP com dados de \citeonline{ms_ripsa_populacao}; \citeonline{sms_rio_sinasc}.}{graf:prognostico-populacao-0-a-5}
 
@@ -55,7 +55,7 @@ Nos nascimentos, o Holt errou muito menos que uma tendência linear: MAE de 2.34
 
 \input{gerado/tabelas_corpo/prognostico_populacao_nascimentos_anos}
 
-Entre 2000 e 2025, a população de 0 a 5 anos diminuiu em 205.249 crianças (−34,3\%), e os nascimentos caíram 28,5\% entre 2006 e 2025. Pela projeção de coorte, a população de 0 a 5 anos chega a 254.876 em 2036, 35,2\% abaixo de 2025. O Holt direto dá 233.969 (−40,5\%). Os nascimentos projetados para 2036 são 36.941 (−37,1\%).
+Os Gráficos~\ref{graf:prognostico-populacao-0-a-5} e~\ref{graf:prognostico-nascidos-vivos} mostram as séries observadas e projetadas, e a Tabela~\ref{tab:prognostico-populacao-nascimentos-anos} traz os anos selecionados. Entre 2000 e 2025, a população de 0 a 5 anos diminuiu em 205.249 crianças (−34,3\%), e os nascimentos caíram 28,5\% entre 2006 e 2025. Pela projeção de coorte, a população de 0 a 5 anos chega a 254.876 em 2036, 35,2\% abaixo de 2025. O Holt direto dá 233.969 (−40,5\%). Os nascimentos projetados para 2036 são 36.941 (−37,1\%).
 
 \subsection{Implicações para as políticas públicas}
 
@@ -71,7 +71,7 @@ As matrículas de todas as redes foram somadas nas faixas de 0 a 3 anos (creche)
 
 \input{gerado/tabelas_corpo/prognostico_matriculas_perdidas}
 
-O maior déficit anual foi o de 2021, com 14.686 matrículas-ano. Em 2022, a creche ficou 11.567 matrículas \emph{acima} do esperado, enquanto a pré-escola seguiu 3.477 abaixo. Somados os déficits positivos das duas faixas nos três anos, obtêm-se 23.780 matrículas-ano. O saldo com sinais, de 12.213, é só informação complementar e não representa recuperação dos anos letivos não frequentados.
+O Gráfico~\ref{graf:prognostico-matriculas-esperadas} compara as matrículas observadas com as esperadas sem a pandemia, e a Tabela~\ref{tab:prognostico-matriculas-perdidas} quantifica a diferença. O maior déficit anual foi o de 2021, com 14.686 matrículas-ano. Em 2022, a creche ficou 11.567 matrículas \emph{acima} do esperado, enquanto a pré-escola seguiu 3.477 abaixo. Somados os déficits positivos das duas faixas nos três anos, obtêm-se 23.780 matrículas-ano. O saldo com sinais, de 12.213, é só informação complementar e não representa recuperação dos anos letivos não frequentados.
 
 Há uma assimetria entre as duas etapas. A creche sofreu um choque forte, mas se recuperou com folga em 2022. A pré-escola, que é obrigatória, ficou abaixo do esperado nos três anos: 3.089 matrículas em 2020, 8.837 em 2021 e 3.477 em 2022. Dos 23.780 déficits positivos do triênio, 15.403 (64,8\%) são da pré-escola. Isso reforça a busca ativa nominal das crianças aos 4 anos, cruzando o CadÚnico, a saúde e outras bases, e a recomposição da aprendizagem nos anos iniciais.
 
@@ -81,11 +81,11 @@ Para ver em qual rede ocorreu a recuperação de 2022, compararam-se as matrícu
 
 \input{gerado/tabelas_corpo/prognostico_matriculas_rede}
 
-De 2021 para 2022, as matrículas totais cresceram 16.262 (+7,1\%). O aumento veio da rede privada (+20.293, +22,7\%), enquanto a rede pública perdeu 4.031 (−2,9\%). Ou seja, a recuperação de 2022 não foi puxada pelas matrículas públicas. Entre 2019 e 2022, as duas redes ficaram abaixo do nível anterior à pandemia: 7.623 matrículas a menos na pública e 4.723 a menos na privada.
+Segundo a Tabela~\ref{tab:prognostico-matriculas-rede}, de 2021 para 2022 as matrículas totais cresceram 16.262 (+7,1\%). O aumento veio da rede privada (+20.293, +22,7\%), enquanto a rede pública perdeu 4.031 (−2,9\%). Ou seja, a recuperação de 2022 não foi puxada pelas matrículas públicas. Entre 2019 e 2022, as duas redes ficaram abaixo do nível anterior à pandemia: 7.623 matrículas a menos na pública e 4.723 a menos na privada.
 
 Por idade, entre 2021 e 2022 a creche passou de 101.421 para 114.822 matrículas (+13.401, +13,2\%) e a pré-escola de 128.839 para 131.700 (+2.861, +2,2\%). Assim, 82,4\% da recuperação líquida foi na creche. Esses números indicam a faixa e a rede da expansão, mas não o cruzamento das duas, que exigiria outra tabulação.
 
-Uma tabulação de terceiros dos mesmos microdados do INEP separa as escolas privadas conveniadas com o poder público das não conveniadas \cite{honeycomb_panorama_ei}. Ela cobre toda a etapa de educação infantil, sem o mesmo recorte de 0 a 5 anos. Por isso não deve ser somada nem comparada diretamente com a tabela anterior.
+Uma tabulação de terceiros dos mesmos microdados do INEP separa as escolas privadas conveniadas com o poder público das não conveniadas \cite{honeycomb_panorama_ei}, como mostra a Tabela~\ref{tab:prognostico-conveniadas}. Ela cobre toda a etapa de educação infantil, sem o mesmo recorte de 0 a 5 anos. Por isso não deve ser somada nem comparada diretamente com a tabela anterior.
 
 {\small\setlength{\tabcolsep}{5pt}
 \begin{longtable}{@{}lrrr@{}}
@@ -113,7 +113,7 @@ A população projetada por coorte foi separada nas faixas de 0 a 3 e 4 a 5 anos
 
 \input{gerado/tabelas_corpo/prognostico_metas_matriculas}
 
-As matrículas adicionais passam de 59.305 em 2026 para 40.226 em 2036. No último ano, 26.786 são da creche e 13.440 da pré-escola. A planilha original dividia a população entre as faixas prolongando a queda de 2025 de cada uma. Isso levava a apenas 60 mil crianças de 4 a 5 anos em 2036, quando as nascidas em 2031 e 2032 projetadas somam cerca de 90 mil. Com a divisão por coorte, a necessidade da pré-escola em 2036 sobe de 8.929 para 13.440 matrículas e a da creche cai de 28.332 para 26.786.
+O Gráfico~\ref{graf:prognostico-matriculas-adicionais} e a Tabela~\ref{tab:prognostico-metas-matriculas} mostram o resultado: as matrículas adicionais passam de 59.305 em 2026 para 40.226 em 2036. No último ano, 26.786 são da creche e 13.440 da pré-escola. A planilha original dividia a população entre as faixas prolongando a queda de 2025 de cada uma. Isso levava a apenas 60 mil crianças de 4 a 5 anos em 2036, quando as nascidas em 2031 e 2032 projetadas somam cerca de 90 mil. Com a divisão por coorte, a necessidade da pré-escola em 2036 sobe de 8.929 para 13.440 matrículas e a da creche cai de 28.332 para 26.786.
 
 A queda da necessidade ao longo do período pede um plano de reordenamento territorial. Salas hoje ocupadas pela pré-escola podem ser convertidas para a creche, faixa que continua mais distante da meta. Totais municipais também podem esconder dinâmicas opostas entre as Áreas de Planejamento. Este apêndice não projeta a população por território, e essa distribuição deve ser verificada antes de decidir onde abrir ou converter vagas. O patamar de 2022 funciona como novo piso de cobertura na creche, enquanto a pré-escola ainda precisa recuperar a universalização dos 4 e 5 anos.
 
@@ -129,7 +129,7 @@ O cenário supõe uma queda anual combinada de 2,98\%. Ela vem de duas premissas
 
 \input{gerado/tabelas_corpo/prognostico_obitos_0_a_5}
 
-Os óbitos caíram de 1.481 em 2006 para 915 em 2025 (−38,2\%), com alta de 5,7\% entre 2024 e 2025. No cenário, são 787 em 2030 e 656 em 2036 (−28,3\% em relação a 2025).
+Conforme o Gráfico~\ref{graf:prognostico-obitos-0-a-5} e a Tabela~\ref{tab:prognostico-obitos-0-a-5}, os óbitos caíram de 1.481 em 2006 para 915 em 2025 (−38,2\%), com alta de 5,7\% entre 2024 e 2025. No cenário, são 787 em 2030 e 656 em 2036 (−28,3\% em relação a 2025).
 
 \subsection{Implicações para as políticas públicas}
 
@@ -149,7 +149,7 @@ Foram aplicadas à base de 2026 três taxas anuais constantes, hipóteses da equ
 
 \input{gerado/tabelas_corpo/prognostico_moradia_cenarios}
 
-Em 2036, os cenários resultam em 8.811, 10.344 e 5.892 crianças. A diferença de 4.452 entre o inercial e o de intervenção é a subtração de dois cenários, não um número de famílias atendidas. A taxa demográfica de −1,1\% ao ano é mais branda que a queda da população projetada neste apêndice. Se a vulnerabilidade acompanhasse só a demografia, o número cairia mais rápido.
+O Gráfico~\ref{graf:prognostico-moradia-cenarios} e a Tabela~\ref{tab:prognostico-moradia-cenarios} trazem as trajetórias. Em 2036, os cenários resultam em 8.811, 10.344 e 5.892 crianças. A diferença de 4.452 entre o inercial e o de intervenção é a subtração de dois cenários, não um número de famílias atendidas. A taxa demográfica de −1,1\% ao ano é mais branda que a queda da população projetada neste apêndice. Se a vulnerabilidade acompanhasse só a demografia, o número cairia mais rápido.
 
 O CadÚnico retrata apenas as famílias já cadastradas. Nem todas as privações têm a mesma gravidade. A falta de esgotamento sanitário e a de abastecimento adequado de água atingem mais crianças e expõem diretamente a patógenos. Infecções gastrointestinais e parasitoses de repetição prejudicam a absorção de nutrientes e o crescimento. Por isso essas privações devem ser prioridade nas políticas de habitação e saneamento.
 

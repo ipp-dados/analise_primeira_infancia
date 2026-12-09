@@ -12,6 +12,7 @@ handoff). Publicado hoje: `main` em `87dd489`, `website/index.html` gerado em 20
 | S2 | "permitem estimar" → "permitem projetar" (Ripsa) | `relatorio/textos_curados.json`, chave `populacao_ripsa_0_a_6_por_ano` | texto da Visão geral |
 | S3 | Títulos das seções 2.7/2.8 vindos da rodada A ("Mortalidade na primeira infância por causas evitáveis…") | `specs/estrutura_eixos.md` | títulos, sumário lateral e **âncoras** (`slug_site`): conferir se algum link interno ou deep link antigo (`#…causas-evitaveis…`) quebrou; se quebrou, manter o id antigo como alias |
 | S4 | Saídas do `analise.py` regeneradas **sem** a seção CadÚnico (D6) | `tabelas_finais/` | ver `validation.md` V6: só mudam as tabelas listadas ali; as do CadÚnico continuam as de julho (partição 2026-07-10) |
+| S4b | **Erro de rótulo:** o gráfico "Taxa de mortalidade por causas evitáveis (< 5 anos)" usa os óbitos por **todas as causas** (856 em 2025; os evitáveis são 557, taxa 9,5 por mil). No PDF, a legenda e o texto foram corrigidos (revisão geral, 2026-12-09) | `specs/estrutura_eixos.md` (título do bloco `taxa_mortalidade_evitaveis_menores_5_ano`), `analise.py` (título da figura) | título e texto do bloco no eixo Prioridade |
 | S5 | Equipe: "Maria Beatriz Norbert" | só PDF (o site não lista a equipe) | nenhum; conferir se algum texto do site cita a equipe |
 
 ## 2. O que fica fora do site (decisão desta rodada)
